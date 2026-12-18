@@ -36,6 +36,12 @@ blocks can reuse:
 ```
 
 
+## Markdown images
+
+Plain Markdown images always get the class `img-fluid`, so they never grow wider
+than their container.
+
+
 ## Image Processing
 
 Felmdrav can optionally use image processing features from the upstream project
@@ -80,6 +86,17 @@ Markdown example:
 
 When `image_title_as_caption` is set to `true`, the theme uses the image title
 string (`"..."`) as the rendered caption.
+
+* `table_class`
+  Bootstrap classes for Markdown tables, e.g. `"table table-sm"` or
+  `"table table-striped"`. Default: empty, tables are rendered as by Hugo.
+  If set, each table is also wrapped in `.table-responsive`, so wide tables
+  scroll horizontally on small screens.
+
+```toml
+[params.post]
+table_class = "table table-sm"
+```
 
 --- 
 

@@ -9,7 +9,7 @@
 
 ## Block: `hero-split`
 
-Two-column hero block with text and optional buttons on the left and an optional image on the right.
+Two-column hero block with text and optional buttons on one side and an optional image on the other (right by default). With a smaller `heading` it also works as an image-and-text row further down a page.
 
 ![Hero Split Example](images/screenshot_hero_split.png)
 
@@ -51,6 +51,29 @@ The hero block is configured via front matter only.
   `src` is looked up as a page resource of the block content page, then in the
   site's `assets/` folder, otherwise used as a regular path or URL
   (see [Image Processing](../images.md#where-images-are-looked-up)).
+
+* **heading**
+  HTML element for the title: `h1` (default, large display heading) or `h2` … `h6`.
+  Use `h2`/`h3` when the block is placed further down a page, e.g. via the
+  `block` shortcode. *(optional)*
+
+* **position**
+  `end` (default): image on the right. `start`: image on the left (from the `lg`
+  breakpoint on; on small screens the image always comes after the text). *(optional)*
+
+* **tags**
+  List of short labels shown as badges below the title. *(optional)*
+
+* **Markdown content**
+  The body of the block's `index.md` (below the front matter) is rendered below
+  the lead, so longer text, lists or links are possible. *(optional)*
+
+`heading` and `position` can also be given per section on the home page or as
+parameters of the `block` shortcode; these override the block's own values:
+
+```md
+{{< block type="hero-split" content="blocks/ruin" position="start" >}}
+```
 
 ### Example
 

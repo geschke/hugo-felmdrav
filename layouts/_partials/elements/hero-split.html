@@ -11,17 +11,37 @@
 {{- $lead := $block.Params.lead | default "" -}}
 {{- $buttons := $block.Params.buttons | default (slice) -}}
 {{- $img := $block.Params.image -}}
+{{- $tags := $block.Params.tags | default (slice) -}}
+
+{{- /* Optional settings; a section (or block shortcode) value overrides the block's own. */ -}}
+{{- $heading := $sec.heading | default ($block.Params.heading | default "h1") -}}
+{{- if not (in (slice "h1" "h2" "h3" "h4" "h5" "h6") $heading) -}}{{- $heading = "h1" -}}{{- end -}}
+{{- $position := $sec.position | default ($block.Params.position | default "end") -}}
 
 <section class="mb-5">
   <div class="row align-items-center g-5 py-3">
 
     <div class="col-lg-6">
       {{- if $title -}}
+        {{- if eq $heading "h1" -}}
         <h1 class="display-5 fw-bold lh-1 mb-3">{{ $title }}</h1>
+        {{- else -}}
+        {{- printf "<%s class=\"fw-bold mb-3\">" $heading | safeHTML }}{{ $title }}{{ printf "</%s>" $heading | safeHTML -}}
+        {{- end -}}
+      {{- end -}}
+
+      {{- with $tags -}}
+        <p class="mb-3">
+          {{- range . }}<span class="badge text-bg-secondary me-1">{{ . }}</span>{{ end -}}
+        </p>
       {{- end -}}
 
       {{- if $lead -}}
         <p class="lead">{{ $lead }}</p>
+      {{- end -}}
+
+      {{- with $block.Content -}}
+        <div class="hero-body">{{ . }}</div>
       {{- end -}}
 
       {{- if gt (len $buttons) 0 -}}
@@ -49,7 +69,7 @@
       {{- end -}}
     </div>
 
-    <div class="col-10 col-sm-8 col-lg-6">
+    <div class="col-10 col-sm-8 col-lg-6{{ if eq $position "start" }} order-lg-first{{ end }}">
       {{- /* Image: page resource, then assets/, then path as given (helpers/image-url.html) */ -}}
       {{- $src := "" -}}
       {{- $alt := "" -}}

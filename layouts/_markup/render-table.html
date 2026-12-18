@@ -1,0 +1,53 @@
+{{- /*
+  Render hook for Markdown tables.
+  Without configuration the output matches Hugo's default table.
+  Set params.post.table_class (e.g. "table table-sm") to apply Bootstrap
+  table classes; the table is then wrapped in .table-responsive so wide
+  tables scroll on small screens.
+*/ -}}
+{{- $class := site.Params.post.table_class | default "" -}}
+{{- $attrs := .Attributes -}}
+{{- if $class -}}
+  {{- $attrs = merge $attrs (dict "class" (trim (printf "%s %s" $class (index .Attributes "class" | default "")) " ")) -}}
+<div class="table-responsive">
+{{- end }}
+<table
+  {{- range $k, $v := $attrs }}
+    {{- if $v }}
+      {{- printf " %s=%q" $k $v | safeHTMLAttr }}
+    {{- end }}
+  {{- end }}>
+  <thead>
+    {{- range .THead }}
+      <tr>
+        {{- range . }}
+          <th
+            {{- with .Alignment }}
+              {{- printf " style=%q" (printf "text-align: %s" .) | safeHTMLAttr }}
+            {{- end -}}
+          >
+            {{- .Text -}}
+          </th>
+        {{- end }}
+      </tr>
+    {{- end }}
+  </thead>
+  <tbody>
+    {{- range .TBody }}
+      <tr>
+        {{- range . }}
+          <td
+            {{- with .Alignment }}
+              {{- printf " style=%q" (printf "text-align: %s" .) | safeHTMLAttr }}
+            {{- end -}}
+          >
+            {{- .Text -}}
+          </td>
+        {{- end }}
+      </tr>
+    {{- end }}
+  </tbody>
+</table>
+{{- if $class }}
+</div>
+{{- end }}

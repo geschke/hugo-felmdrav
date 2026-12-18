@@ -200,3 +200,13 @@
 .text-shadow-1 {
   text-shadow: 0 .125rem .25rem rgba(0, 0, 0, .45);
 }
+
+
+/* Spacing above headings in page content, so they don't stick to the
+   paragraph above. Only direct children of .content (blocks are unaffected),
+   and not for a heading at the very top. */
+.content > h2:not(:first-child) { margin-top: 2.5rem; }
+.content > h3:not(:first-child) { margin-top: 1.75rem; }
+.content > h4:not(:first-child),
+.content > h5:not(:first-child),
+.content > h6:not(:first-child) { margin-top: 1.25rem; }

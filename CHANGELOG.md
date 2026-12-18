@@ -33,11 +33,15 @@ All **future changes specific to Felmdrav** will continue to be documented in th
 - Option `params.theme.bootswatch_remote_fonts = false` to strip Google Fonts `@import`s from Bootswatch variants (privacy). Default keeps the previous behavior.
 - i18n key `languageSwitcher` (en, de).
 - Images in content blocks and Markdown can come from the site's `assets/` folder (global resources), in addition to page resources and `static/`. Lookup order: page resource, `assets/`, value as given. Only used images are published; with `extended_rendering = true` they support the same processing options as page resources. The lookup lives in the reusable partial `helpers/image-url.html` and replaces five duplicated code paths in the block templates.
+- Option `params.post.table_class` (render hook `_markup/render-table.html`): Bootstrap classes for Markdown tables, wrapped in `.table-responsive`. Default empty, tables look as before.
+- Block `hero-split`: optional fields `heading` (`h1` default, or `h2`–`h6` for use further down a page), `position` (`end` default, `start` puts the image on the left) and `tags` (badges below the title). `heading` and `position` can also be set per section or `block` shortcode call. The Markdown content of the block bundle is rendered below the lead.
+- More space above headings in page content (`.content > h2` … `h6`), so headings no longer stick to the paragraph above.
 
 ### Fixed
 
 - Links to the home page (navbar brand, header) use `.Site.Home.RelPermalink` instead of `.Site.BaseURL`, so multilingual sites link to the home page of the current language.
 - Favicon, header image, brand image, background image and the Bootstrap JS use `relURL` instead of concatenating `.Site.BaseURL`.
+- Markdown images in the default (non-extended) rendering get `img-fluid`, so large images no longer overflow the page.
 - Nested header parameters (`header`, `header.type`, `header.colors`, `header.backdrop`, `header.text_shadow`) default to empty maps, so a minimal configuration builds.
 
 ### Removed
