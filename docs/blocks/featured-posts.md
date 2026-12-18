@@ -125,7 +125,7 @@ Supported fields:
 
 * **featured.image**
 
-  * `src` – image path or page resource
+  * `src` – page resource, file in `assets/`, path or URL (see [Image Processing](../images.md#where-images-are-looked-up))
   * `alt` – alternative text *(optional)*
   * `position` – CSS `object-position` *(optional)*
 

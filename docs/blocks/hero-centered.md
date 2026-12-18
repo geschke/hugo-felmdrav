@@ -50,8 +50,9 @@ Configured via front matter only.
   * `src` – image filename, relative path, or URL
   * `alt` – alternative text used for accessibility and SEO *(optional)*
 
-  If `src` matches a page resource of the block content page, that resource is used.
-  Otherwise, the value is treated as a regular path or URL.
+  `src` is looked up as a page resource of the block content page, then in the
+  site's `assets/` folder, otherwise used as a regular path or URL
+  (see [Image Processing](../images.md#where-images-are-looked-up)).
 
 ### Example
 

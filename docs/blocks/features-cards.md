@@ -77,8 +77,9 @@ If present, these override the block-level defaults for that specific card.
 
 ### Image Behavior (per item)
 
-* If `image` matches a page resource of the block content page, that resource is used.
-* Otherwise, `image` is treated as a regular path or URL.
+* `image` is looked up as a page resource of the block content page, then in the
+  site's `assets/` folder, otherwise used as a regular path or URL
+  (see [Image Processing](../images.md#where-images-are-looked-up)).
 * The resolved image is applied as a CSS `background-image` on the card.
 
 
