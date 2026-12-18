@@ -55,12 +55,8 @@
         {{- $imgSrc := "" -}}
         {{- $rawSrc := index $fimg "src" | default "" -}}
         {{- if $rawSrc -}}
-          {{- $res := $p.Resources.GetMatch $rawSrc -}}
-          {{- if $res -}}
-            {{- $imgSrc = $res.RelPermalink -}}
-          {{- else -}}
-            {{- $imgSrc = $rawSrc | relURL -}}
-          {{- end -}}
+          {{- $imgSrc = partial "helpers/image-url.html" (dict "page" $p "src" $rawSrc) -}}
+          {{- if eq $imgSrc $rawSrc -}}{{- $imgSrc = $rawSrc | relURL -}}{{- end -}}
         {{- end -}}
 
 
@@ -212,16 +208,8 @@
           {{- $alt := $img.alt | default "" -}}
           {{- $pos := $img.position | default "center center" -}}
 
-          {{- /* Resolve thumbnail image: prefer page resource, fallback to given path. */ -}}
-          {{- $thumbSrc := "" -}}
-          {{- if $src -}}
-            {{- $res := $block.Resources.GetMatch $src -}}
-            {{- if $res -}}
-              {{- $thumbSrc = $res.RelPermalink -}}
-            {{- else -}}
-              {{- $thumbSrc = $src -}}
-            {{- end -}}
-          {{- end -}}
+          {{- /* Resolve thumbnail image: page resource, then assets/, then path as given. */ -}}
+          {{- $thumbSrc := partial "helpers/image-url.html" (dict "page" $block "src" $src) -}}
 
           {{- /* Resolve href (ref wins over url). */ -}}
           {{- $href := "" -}}

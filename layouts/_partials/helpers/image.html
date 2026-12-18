@@ -12,6 +12,10 @@
 {{- if not $url.Scheme -}}
   {{- $ext = $url.Path | path.Ext | lower -}}
   {{- $resource := .resources.GetMatch (strings.TrimPrefix "/" $url.Path) -}}
+  {{- /* Not a page resource: try a global resource in assets/ (same processing options) */ -}}
+  {{- if not $resource -}}
+    {{- $resource = resources.Get (strings.TrimPrefix "/" $url.Path) -}}
+  {{- end -}}
   {{- if $resource -}}
       {{- $pageResource = $resource -}}
       {{- $link = $resource.RelPermalink -}}
@@ -27,7 +31,7 @@
         {{- $img = imageConfig $filename -}}
       {{- end -}}
     {{- else -}}
-      {{- warnf "no such image can be found in page resources and the static folder: %s" .filename -}}
+      {{- warnf "no such image can be found in page resources, assets or the static folder: %s" .filename -}}
     {{- end -}}
   {{- end -}}
 {{- else -}}

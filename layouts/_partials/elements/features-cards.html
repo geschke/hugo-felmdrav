@@ -38,16 +38,8 @@
       {{- $badgeClasses := $it.badge_classes | default $badgeDefaults -}}
 
 
-      {{- /* Resolve background image: prefer Page Resource */ -}}
-      {{- $bg := "" -}}
-      {{- if $image -}}
-      {{- $res := $block.Resources.GetMatch $image -}}
-      {{- if $res -}}
-      {{- $bg = $res.RelPermalink -}}
-      {{- else -}}
-      {{- $bg = $image -}}
-      {{- end -}}
-      {{- end -}}
+      {{- /* Resolve background image: page resource, then assets/, then path as given */ -}}
+      {{- $bg := partial "helpers/image-url.html" (dict "page" $block "src" $image) -}}
 
       {{- /* Optional click target for whole card */ -}}
       {{- $href := "" -}}

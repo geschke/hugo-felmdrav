@@ -12,6 +12,30 @@
 
 
 
+## Where images are looked up
+
+Image references in content blocks (`image`, `image.src`, `featured.image.src`)
+and in Markdown (`![alt](path)`) are resolved in this order:
+
+1. **Page resource** of the block or page bundle, e.g. `hero.png` next to
+   `index.md`.
+2. **Global resource in `assets/`**, e.g. `img/screenshots/title.png` for
+   `assets/img/screenshots/title.png` (a leading slash is ignored). Only images
+   that are actually used get published, and they can be processed by Hugo.
+3. **The value as given**: a path to a file in `static/` or an external URL.
+
+Query strings and fragments (e.g. `?width=320`, `#center`) are ignored for the
+lookup. With `extended_rendering = true`, images from `assets/` support the same
+processing options as page resources.
+
+The lookup is implemented in the partial `helpers/image-url.html`, which custom
+blocks can reuse:
+
+```go-html-template
+{{ $url := partial "helpers/image-url.html" (dict "page" $block "src" $src) }}
+```
+
+
 ## Image Processing
 
 Felmdrav can optionally use image processing features from the upstream project

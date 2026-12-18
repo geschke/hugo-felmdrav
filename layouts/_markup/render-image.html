@@ -15,5 +15,7 @@
  
 
 {{- else }}
-<img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" {{ with .Title}} title="{{ . }}"{{ end }} />
+{{- /* Page resource, then assets/, then the path as given */ -}}
+{{- $src := partial "helpers/image-url.html" (dict "page" .Page "src" .Destination) -}}
+<img src="{{ $src | safeURL }}" alt="{{ .Text }}" {{ with .Title}} title="{{ . }}"{{ end }} />
 {{- end }}

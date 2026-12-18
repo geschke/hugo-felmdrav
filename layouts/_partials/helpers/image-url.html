@@ -1,0 +1,32 @@
+{{- /*
+  Resolve an image reference from front matter to a URL.
+
+  Usage: {{ $url := partial "helpers/image-url.html" (dict "page" $block "src" $src) }}
+
+  Lookup order:
+    1. Page resource of the given page or bundle (e.g. "hero.png" next to index.md)
+    2. Global resource in assets/ (e.g. "img/screenshots/en/title.png";
+       a leading slash is ignored). Only used images get published.
+    3. The value as given (path to a file in static/, or an external URL)
+
+  Query strings and fragments are ignored for the lookup. External URLs
+  (with a scheme) are returned unchanged. Returns "" if src is empty.
+*/ -}}
+{{- $page := .page -}}
+{{- $src := .src | default "" -}}
+{{- $url := "" -}}
+{{- with $src -}}
+  {{- $url = . -}}
+  {{- $u := urls.Parse $src -}}
+  {{- /* Look up local files only, by path (query string and fragment ignored) */ -}}
+  {{- if and (not $u.Scheme) $u.Path -}}
+    {{- $path := $u.Path -}}
+    {{- $res := "" -}}
+    {{- with $page -}}{{- $res = .Resources.GetMatch $path -}}{{- end -}}
+    {{- if not $res -}}
+      {{- $res = resources.Get (strings.TrimPrefix "/" $path) -}}
+    {{- end -}}
+    {{- with $res -}}{{- $url = .RelPermalink -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

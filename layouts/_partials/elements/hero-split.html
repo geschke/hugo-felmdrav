@@ -50,7 +50,7 @@
     </div>
 
     <div class="col-10 col-sm-8 col-lg-6">
-      {{- /* Image handling: prefer Page Resources if src looks like a filename */ -}}
+      {{- /* Image: page resource, then assets/, then path as given (helpers/image-url.html) */ -}}
       {{- $src := "" -}}
       {{- $alt := "" -}}
       {{- if $img -}}
@@ -58,21 +58,12 @@
         {{- $alt = $img.alt | default "" -}}
       {{- end -}}
 
-      {{- if $src -}}
-        {{- $res := $block.Resources.GetMatch $src -}}
-        {{- if $res -}}
+      {{- with partial "helpers/image-url.html" (dict "page" $block "src" $src) -}}
           <img
-            src="{{ $res.RelPermalink }}"
+            src="{{ . }}"
             class="d-block mx-lg-auto img-fluid"
             alt="{{ $alt }}"
             loading="lazy">
-        {{- else -}}
-          <img
-            src="{{ $src }}"
-            class="d-block mx-lg-auto img-fluid"
-            alt="{{ $alt }}"
-            loading="lazy">
-        {{- end -}}
       {{- end -}}
     </div>
 

@@ -56,22 +56,15 @@
       {{- end -}}
 
       {{- /* Optional image below */ -}}
-      {{- if $src -}}
-        {{- $res := $block.Resources.GetMatch $src -}}
+      {{- with partial "helpers/image-url.html" (dict "page" $block "src" $src) -}}
         <div class="mt-4">
-          {{- if $res -}}
+          {{- "" -}}
             <img
-              src="{{ $res.RelPermalink }}"
+              src="{{ . }}"
               class="img-fluid rounded-3 border"
               alt="{{ $alt }}"
               loading="lazy">
-          {{- else -}}
-            <img
-              src="{{ $src }}"
-              class="img-fluid rounded-3 border"
-              alt="{{ $alt }}"
-              loading="lazy">
-          {{- end -}}
+          {{- "" -}}
         </div>
       {{- end -}}
 

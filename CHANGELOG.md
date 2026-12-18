@@ -32,6 +32,7 @@ All **future changes specific to Felmdrav** will continue to be documented in th
 - `<link rel="alternate" hreflang="…">` tags in the head for translated pages.
 - Option `params.theme.bootswatch_remote_fonts = false` to strip Google Fonts `@import`s from Bootswatch variants (privacy). Default keeps the previous behavior.
 - i18n key `languageSwitcher` (en, de).
+- Images in content blocks and Markdown can come from the site's `assets/` folder (global resources), in addition to page resources and `static/`. Lookup order: page resource, `assets/`, value as given. Only used images are published; with `extended_rendering = true` they support the same processing options as page resources. The lookup lives in the reusable partial `helpers/image-url.html` and replaces five duplicated code paths in the block templates.
 
 ### Fixed
 
