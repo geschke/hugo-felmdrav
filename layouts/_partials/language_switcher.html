@@ -1,21 +1,37 @@
 {{- /*
-  Language switcher: a plain text link to each other language of the site.
-  Target is the translated page (matched via translationKey / .Translations),
-  falling back to the home page of that language.
+  Language switcher: a Bootstrap dropdown in the navbar listing all languages
+  of the site, each in its own name; the current language is marked.
+  Each entry links to the translated page (matched via translationKey /
+  .Translations), falling back to the home page of that language.
   Renders nothing on single-language sites.
 */ -}}
 {{- $page := . -}}
 {{- if hugo.IsMultilingual -}}
-<div class="language-switcher d-flex align-items-center" role="navigation" aria-label="{{ i18n "languageSwitcher" }}">
-  {{- range hugo.Sites -}}
-    {{- if ne .Language.Lang $page.Language.Lang -}}
-      {{- $target := .Home -}}
-      {{- $lang := .Language.Lang -}}
-      {{- range $page.Translations -}}
-        {{- if eq .Language.Lang $lang -}}{{- $target = . -}}{{- end -}}
-      {{- end -}}
-      <a class="nav-link" href="{{ $target.RelPermalink }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}">{{ .Language.Label | default .Language.Lang }}</a>
-    {{- end -}}
-  {{- end -}}
-</div>
+{{- $current := $page.Language -}}
+<nav class="language-switcher" aria-label="{{ i18n "languageSwitcher" }}">
+  <ul class="navbar-nav">
+    <li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle" href="#" id="languageSwitcherToggle" role="button"
+         data-bs-toggle="dropdown" aria-expanded="false" title="{{ i18n "languageSwitcher" }}">
+        <i class="bi bi-globe" aria-hidden="true"></i>
+        <span>{{ $current.Label | default $current.Lang }}</span>
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="languageSwitcherToggle">
+        {{- range hugo.Sites }}
+          {{- $lang := .Language.Lang -}}
+          {{- $label := .Language.Label | default $lang -}}
+          {{- if eq $lang $current.Lang }}
+        <li><a class="dropdown-item active" aria-current="true" href="{{ $page.RelPermalink }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}">{{ $label }}</a></li>
+          {{- else }}
+            {{- $target := .Home -}}
+            {{- range $page.Translations -}}
+              {{- if eq .Language.Lang $lang -}}{{- $target = . -}}{{- end -}}
+            {{- end }}
+        <li><a class="dropdown-item" href="{{ $target.RelPermalink }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}">{{ $label }}</a></li>
+          {{- end }}
+        {{- end }}
+      </ul>
+    </li>
+  </ul>
+</nav>
 {{- end -}}

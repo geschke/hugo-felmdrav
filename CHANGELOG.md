@@ -28,11 +28,12 @@ All **future changes specific to Felmdrav** will continue to be documented in th
 
 ### Added
 
-- Language switcher for multilingual sites (`language_switcher.html`), shown in the right navbar slot. Links to the translated page or the other language's home page. Can be disabled with `params.navbar.language_switcher = false`; single-language sites are unchanged.
+- Language switcher for multilingual sites (`language_switcher.html`), shown in the right navbar slot as a Bootstrap dropdown (globe icon and current language, list of all languages, current one marked). Links to the translated page or that language's home page. Can be disabled with `params.navbar.language_switcher = false`; single-language sites are unchanged.
 - `<link rel="alternate" hreflang="…">` tags in the head for translated pages.
 - Option `params.theme.bootswatch_remote_fonts = false` to strip Google Fonts `@import`s from Bootswatch variants (privacy). Default keeps the previous behavior.
 - i18n key `languageSwitcher` (en, de).
 - Images in content blocks and Markdown can come from the site's `assets/` folder (global resources), in addition to page resources and `static/`. Lookup order: page resource, `assets/`, value as given. Only used images are published; with `extended_rendering = true` they support the same processing options as page resources. The lookup lives in the reusable partial `helpers/image-url.html` and replaces five duplicated code paths in the block templates.
+- Option `params.language_redirect = true`: on multilingual sites the page at `/` picks the home page by browser language (small JavaScript, links and delayed redirect without JavaScript, `hreflang` incl. `x-default`). Default keeps Hugo's standard redirect (`layouts/alias.html` reproduces it exactly).
 - Option `params.post.table_class` (render hook `_markup/render-table.html`): Bootstrap classes for Markdown tables, wrapped in `.table-responsive`. Default empty, tables look as before.
 - Block `hero-split`: optional fields `heading` (`h1` default, or `h2`–`h6` for use further down a page), `position` (`end` default, `start` puts the image on the left) and `tags` (badges below the title). `heading` and `position` can also be set per section or `block` shortcode call. The Markdown content of the block bundle is rendered below the lead.
 - More space above headings in page content (`.content > h2` … `h6`), so headings no longer stick to the paragraph above.

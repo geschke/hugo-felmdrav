@@ -1,0 +1,62 @@
+{{- /*
+  Alias (redirect) pages.
+
+  Default: identical to Hugo's built-in alias page (immediate redirect).
+
+  With params.language_redirect = true on a multilingual site, an alias that
+  points to a home page (typically "/" with defaultContentLanguageInSubdir)
+  becomes a small language chooser instead: JavaScript sends the visitor to
+  the home page matching the browser's preferred languages, falling back to
+  the alias target (the default language). Without JavaScript it shows links
+  to all languages and redirects to the default after a few seconds.
+  Aliases of other pages are not affected.
+*/ -}}
+{{- if and (eq site.Params.language_redirect true) hugo.IsMultilingual .Page .Page.IsHome -}}
+{{- $homes := dict -}}
+{{- range hugo.Sites -}}
+  {{- $homes = merge $homes (dict (lower .Language.Lang) .Home.RelPermalink) -}}
+{{- end -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.Title }}</title>
+  {{- range hugo.Sites }}
+  <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Home.Permalink }}">
+  {{- end }}
+  <link rel="alternate" hreflang="x-default" href="{{ "" | absURL }}">
+  <script>
+    (function () {
+      var homes = {{ $homes }};
+      var target = {{ .Page.RelPermalink }};
+      var prefs = navigator.languages || [navigator.language || ""];
+      for (var i = 0; i < prefs.length; i++) {
+        var tag = String(prefs[i]).toLowerCase();
+        var hit = homes[tag] || homes[tag.split("-")[0]];
+        if (hit) { target = hit; break; }
+      }
+      window.location.replace(target);
+    })();
+  </script>
+  <noscript><meta http-equiv="refresh" content="5; url={{ .Page.RelPermalink }}"></noscript>
+</head>
+<body>
+  <p>
+    {{- range $i, $s := hugo.Sites }}
+    {{- if $i }} · {{ end }}<a href="{{ $s.Home.RelPermalink }}" lang="{{ $s.Language.Locale }}" hreflang="{{ $s.Language.Locale }}">{{ $s.Language.Label | default $s.Language.Lang }}</a>
+    {{- end }}
+  </p>
+</body>
+</html>
+{{- else -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+	<head>
+		<title>{{ .Permalink }}</title>
+		<link rel="canonical" href="{{ .Permalink }}">
+		<meta charset="utf-8">
+		<meta http-equiv="refresh" content="0; url={{ .Permalink }}">
+	</head>
+</html>
+{{ end -}}

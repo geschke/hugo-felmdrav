@@ -105,15 +105,36 @@ Navigation settings are defined under `[params.navbar]`.
   (Currently marked as TODO in the example configuration.)
 
 - `language_switcher`  
-  On multilingual sites, the right side of the navbar shows a plain text link
-  to the other language(s), pointing to the translated page (matched via
-  `translationKey`) or, if there is none, to that language's home page.
+  On multilingual sites, the right side of the navbar shows a language
+  dropdown: a globe icon with the current language, opening a list of all
+  languages, each in its own name (the current one marked). Each entry points
+  to the translated page (matched via `translationKey`) or, if there is none,
+  to that language's home page. Works for any number of languages.
   Default: enabled. Set to `false` to hide it. Single-language sites are not
   affected. The switcher is the partial `language_switcher.html`; the slot
   itself is `navbar_right.html` and can still be overridden.
 
 Multilingual sites also get `<link rel="alternate" hreflang="…">` tags in the
 `<head>` for all translations of the current page.
+
+#### Language redirect on `/`
+
+With `defaultContentLanguageInSubdir = true`, Hugo writes a page to `/` that
+always redirects to the default language. Set
+
+```toml
+[params]
+  language_redirect = true
+```
+
+to turn it into a small language chooser instead: a few lines of JavaScript send
+the visitor to the home page that matches the browser's preferred languages
+(e.g. `de-AT` → `/de/`), otherwise to the default language. Without JavaScript
+the page shows links to all languages and redirects to the default language
+after five seconds. It also carries `hreflang` links including `x-default`.
+Only the redirect to a home page is affected, never other pages or page
+aliases. Default: `false` (Hugo's standard redirect). Works on any static
+hosting; a server rule is not required.
 
 
 ### Meta Tags
