@@ -12,3 +12,6 @@ other = "Autor"
 
 [words]
 other = "Wörter"
+
+[languageSwitcher]
+other = "Sprache"

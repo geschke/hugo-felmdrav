@@ -104,6 +104,17 @@ Navigation settings are defined under `[params.navbar]`.
   The file must be located in the site’s `static` directory (e.g. `img/logo.png`).
   (Currently marked as TODO in the example configuration.)
 
+- `language_switcher`  
+  On multilingual sites, the right side of the navbar shows a plain text link
+  to the other language(s), pointing to the translated page (matched via
+  `translationKey`) or, if there is none, to that language's home page.
+  Default: enabled. Set to `false` to hide it. Single-language sites are not
+  affected. The switcher is the partial `language_switcher.html`; the slot
+  itself is `navbar_right.html` and can still be overridden.
+
+Multilingual sites also get `<link rel="alternate" hreflang="…">` tags in the
+`<head>` for all translations of the current page.
+
 
 ### Meta Tags
 
@@ -150,6 +161,12 @@ Felmdrav supports multiple predefined Bootstrap color themes.
 
 The available themes correspond to predefined Bootstrap theme variants
 included with Felmdrav.
+
+- `bootswatch_remote_fonts`  
+  Many Bootswatch variants load their web fonts from Google Fonts via
+  `@import`. Default: `true` (imports are kept). Set to `false` to strip these
+  imports from the CSS bundle, so no request goes to Google; the variant then
+  falls back to its local font stack.
 
 #### Background Settings
 

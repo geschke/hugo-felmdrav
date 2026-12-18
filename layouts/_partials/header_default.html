@@ -1,4 +1,4 @@
-{{- $h := .Site.Params.theme.header -}}
+{{- $h := .Site.Params.theme.header | default dict -}}
 {{- $p := . -}}
 {{- $ph := $p.Params.header | default dict -}}
 
@@ -26,7 +26,7 @@
 {{- $showText := $h.show_text | default true -}}
 {{- $textOnImage := $h.text_on_image | default true -}}
 {{- $align := $h.overlay_alignment | default "lb" -}}
-{{- $bd := $h.backdrop -}}
+{{- $bd := $h.backdrop | default dict -}}
 {{- $bdEnabled := $bd.enabled | default false -}}
 
 {{- $pos := "justify-content-start align-items-start text-start" -}}
@@ -43,8 +43,8 @@
     <header class="masthead">
 
       {{ if $img }}
-      <a href="{{ .Site.BaseURL }}" rel="home" class="hero d-block position-relative overflow-hidden">
-        <img src="{{ .Site.BaseURL }}{{ $img }}" class="hero-img w-100" alt="{{ $h.alt_text | default "" }}">
+      <a href="{{ .Site.Home.RelPermalink }}" rel="home" class="hero d-block position-relative overflow-hidden">
+        <img src="{{ $img | relURL }}" class="hero-img w-100" alt="{{ $h.alt_text | default "" }}">
 
         {{ if and $showText $textOnImage $showHeaderText }}
         <div class="position-absolute top-0 start-0 w-100 h-100 d-flex {{ $pos }}">
@@ -71,7 +71,7 @@
       <div class="py-3">
         <div class="hero-text{{ if $bdEnabled }} is-backdrop{{ end }}">
           <div class="hero-title" {{ with $h.colors.title }}style="color: {{ . }};" {{ end }}>
-            <a href="{{ .Site.BaseURL }}" class="header-url hero-link">{{ .Site.Title }}</a>
+            <a href="{{ .Site.Home.RelPermalink }}" class="header-url hero-link">{{ .Site.Title }}</a>
           </div>
 
           {{ with .Site.Params.subtitle }}

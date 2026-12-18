@@ -24,6 +24,25 @@ For a detailed description of Felmdrav’s architecture and usage, please refer 
 
 All **future changes specific to Felmdrav** will continue to be documented in this file.
 
+## Unreleased
+
+### Added
+
+- Language switcher for multilingual sites (`language_switcher.html`), shown in the right navbar slot. Links to the translated page or the other language's home page. Can be disabled with `params.navbar.language_switcher = false`; single-language sites are unchanged.
+- `<link rel="alternate" hreflang="…">` tags in the head for translated pages.
+- Option `params.theme.bootswatch_remote_fonts = false` to strip Google Fonts `@import`s from Bootswatch variants (privacy). Default keeps the previous behavior.
+- i18n key `languageSwitcher` (en, de).
+
+### Fixed
+
+- Links to the home page (navbar brand, header) use `.Site.Home.RelPermalink` instead of `.Site.BaseURL`, so multilingual sites link to the home page of the current language.
+- Favicon, header image, brand image, background image and the Bootstrap JS use `relURL` instead of concatenating `.Site.BaseURL`.
+- Nested header parameters (`header`, `header.type`, `header.colors`, `header.backdrop`, `header.text_shadow`) default to empty maps, so a minimal configuration builds.
+
+### Removed
+
+- Unused legacy Bootswatch files in `static/css/bootswatch/` (Tikva leftovers). The theme only uses the variants in `assets/css/bootswatch/`. Sites that linked one of the old files directly need to switch to `params.theme.bootstrap_theme`.
+
 ## 0.1.0 - 2025-12-xx - Initial Felmdrav release (Tikva-based rewrite)
 
 ### Changed

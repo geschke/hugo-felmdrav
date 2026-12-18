@@ -1,1 +1,8 @@
-{{/* optional right-side navbar slot */}}
+{{- /*
+  Right-side navbar slot. By default it shows the language switcher on
+  multilingual sites; disable it with params.navbar.language_switcher = false.
+  Override this partial in your site to put anything else here.
+*/ -}}
+{{- if ne site.Params.navbar.language_switcher false -}}
+  {{- partial "language_switcher.html" . -}}
+{{- end -}}

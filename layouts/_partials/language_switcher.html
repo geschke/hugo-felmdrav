@@ -1,0 +1,21 @@
+{{- /*
+  Language switcher: a plain text link to each other language of the site.
+  Target is the translated page (matched via translationKey / .Translations),
+  falling back to the home page of that language.
+  Renders nothing on single-language sites.
+*/ -}}
+{{- $page := . -}}
+{{- if hugo.IsMultilingual -}}
+<div class="language-switcher d-flex align-items-center" role="navigation" aria-label="{{ i18n "languageSwitcher" }}">
+  {{- range hugo.Sites -}}
+    {{- if ne .Language.Lang $page.Language.Lang -}}
+      {{- $target := .Home -}}
+      {{- $lang := .Language.Lang -}}
+      {{- range $page.Translations -}}
+        {{- if eq .Language.Lang $lang -}}{{- $target = . -}}{{- end -}}
+      {{- end -}}
+      <a class="nav-link" href="{{ $target.RelPermalink }}" lang="{{ .Language.Locale }}" hreflang="{{ .Language.Locale }}">{{ .Language.Label | default .Language.Lang }}</a>
+    {{- end -}}
+  {{- end -}}
+</div>
+{{- end -}}
