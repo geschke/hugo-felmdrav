@@ -1,6 +1,6 @@
 # Name       : Felmdrav
-# Version    : 0.2.0
-# Released   : 2026-01-12
+# Version    : 0.3.0
+# Released   : 2026-12-19
 
 name = "Felmdrav"
 license = "MIT"
@@ -28,7 +28,7 @@ features = [
 ]
 
 
-min_version = "0.146.0"
+min_version = "0.158.0"
 
 [author]
   name = "Ralf Geschke"

@@ -404,6 +404,25 @@ The configuration options are designed to cover common use cases without adding 
  * `header.show: false` hides the header text (title and subtitle) while keeping the header layout intact
 
 
+### Images and Tables
+
+Image and Markdown options are described in [Image Processing](images.md):
+
+```toml
+[params.images]
+extended_rendering = false   # extended Markdown image rendering
+format = ""                  # e.g. "webp": convert images, with srcset
+# quality = 85
+# srcset_widths = [640, 960, 1280]
+
+[params.post]
+image_title_as_caption = false
+table_class = ""             # e.g. "table table-sm" for Markdown tables
+```
+
+All of them are off by default.
+
+
 ---
 
 Next: [Layout & Sidebars](layout-and-sidebars.md) →

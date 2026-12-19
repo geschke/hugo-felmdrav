@@ -26,6 +26,9 @@ All **future changes specific to Felmdrav** will continue to be documented in th
 
 ## Unreleased
 
+
+## 0.3.0 - 2026-12-19
+
 ### Added
 
 - Language switcher for multilingual sites (`language_switcher.html`), shown in the right navbar slot as a Bootstrap dropdown (globe icon and current language, list of all languages, current one marked). Links to the translated page or that language's home page. Can be disabled with `params.navbar.language_switcher = false`; single-language sites are unchanged.
@@ -36,10 +39,21 @@ All **future changes specific to Felmdrav** will continue to be documented in th
 - Option `params.language_redirect = true`: on multilingual sites the page at `/` picks the home page by browser language (small JavaScript, links and delayed redirect without JavaScript, `hreflang` incl. `x-default`). Default keeps Hugo's standard redirect (`layouts/alias.html` reproduces it exactly).
 - Option `params.post.table_class` (render hook `_markup/render-table.html`): Bootstrap classes for Markdown tables, wrapped in `.table-responsive`. Default empty, tables look as before.
 - Block `hero-split`: optional fields `heading` (`h1` default, or `h2`–`h6` for use further down a page), `position` (`end` default, `start` puts the image on the left) and `tags` (badges below the title). `heading` and `position` can also be set per section or `block` shortcode call. The Markdown content of the block bundle is rendered below the lead.
+- Option `params.images.format` (e.g. `"webp"`), with `quality` and `srcset_widths`: raster images from page resources and `assets/` (JPEG, PNG, WebP, TIFF, BMP) are converted for the web. `<img>` tags in `hero-split`, `hero-centered` and Markdown get `srcset`, `sizes`, `width` and `height` (default widths 640, 960, 1280 plus the original, never upscaled). CSS backgrounds (`features-cards`) and featured posts get one converted image. Extended rendering converts its result as the last step. The original file is no longer published. New partial `helpers/image-data.html`; `helpers/image-url.html` uses it and accepts an optional `width`. Default empty, images are delivered as before.
+- Empty hook partials `hooks/home-content-bottom.html` and `hooks/single-content-bottom.html`, included at the bottom of the home page and single pages; override them in a site to add content there.
+
+### Changed
+
+- Minimum Hugo version is now 0.158.0 (`.Language.Label`, `.Language.Locale` and `.Site.Language.Locale`). The extended edition is no longer required (`module.hugoVersion.extended = false`); WebP output works with the standard edition.
 - More space above headings in page content (`.content > h2` … `h6`), so headings no longer stick to the paragraph above.
+- The theme no longer loads jQuery and `js/functions.js` in the head. jQuery is still shipped in `static/js/` and included by the exampleSite (used by its theme switcher box); sites that rely on jQuery need to include it themselves.
+- exampleSite: `locale` instead of the deprecated `languageCode`; `security.allowContent` allows `text/html` and `text/markdown`.
+- GitHub Actions for the demo site upgraded to v5.
+- Line endings normalized to LF (`.gitattributes`, `.editorconfig`).
 
 ### Fixed
 
+- `<html lang>` uses `.Site.Language.Locale` instead of the deprecated `.Site.LanguageCode`.
 - Links to the home page (navbar brand, header) use `.Site.Home.RelPermalink` instead of `.Site.BaseURL`, so multilingual sites link to the home page of the current language.
 - Favicon, header image, brand image, background image and the Bootstrap JS use `relURL` instead of concatenating `.Site.BaseURL`.
 - Markdown images in the default (non-extended) rendering get `img-fluid`, so large images no longer overflow the page.
@@ -48,6 +62,7 @@ All **future changes specific to Felmdrav** will continue to be documented in th
 ### Removed
 
 - Unused legacy Bootswatch files in `static/css/bootswatch/` (Tikva leftovers). The theme only uses the variants in `assets/css/bootswatch/`. Sites that linked one of the old files directly need to switch to `params.theme.bootstrap_theme`.
+- `static/js/functions.js` (obsolete JavaScript functions).
 
 ## 0.1.0 - 2025-12-xx - Initial Felmdrav release (Tikva-based rewrite)
 

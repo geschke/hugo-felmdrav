@@ -37,9 +37,10 @@ Most layout behavior is controlled through clear configuration options, avoiding
 * Flexible footer and optional subfooter areas
 * Optional analytics integration (Google Analytics, Matomo)
 * Support for custom CSS and JavaScript via placeholder partials
+* Hook partials to add content at the bottom of the home page and single pages (`hooks/home-content-bottom.html`, `hooks/single-content-bottom.html`)
 
 
-Felmdrav requires Hugo ≥ 0.146.0, as it is based on the new directory and template structure introduced in recent Hugo versions.
+Felmdrav requires Hugo ≥ 0.158.0, as it is based on the new directory and template structure introduced in recent Hugo versions and uses the language API of Hugo 0.158 (`.Language.Label`, `.Language.Locale`). The standard edition is sufficient; the extended edition is not required.
 
 
 ## Demo
