@@ -231,8 +231,8 @@ modes; `bg-light` stays light in dark mode, `bg-body-tertiary` adapts.
 Bootswatch variants in dark mode (all ship Bootstrap's dark colors; tested on
 a page with blocks, `btn-primary` and `btn-outline-secondary`):
 
-- **Good:** default Bootstrap, brite, flatly, journal, kdo_flatly, litera,
-  lumen, lux, malibu, materia, minty, morph, pulse, sandstone, simplex,
+- **Good:** default Bootstrap, boot26, brite, flatly, journal, kdo_flatly,
+  litera, lumen, lux, malibu, materia, minty, morph, pulse, sandstone, simplex,
   sketchy, spacelab, united, versa, yeti.
 - **Weak contrast for secondary buttons** (dark secondary color, outline
   buttons hard to see): bolt, btcn, calabaza, cerulean, cosmo, hoff, kdo2,
