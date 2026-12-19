@@ -26,6 +26,8 @@ All **future changes specific to Felmdrav** will continue to be documented in th
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-19
+
 ### Added
 
 - Block `hero-full`: full-width hero with background image (WebP and `srcset` via the image helpers), darkening overlay (`overlay` 0/25/50/75 as `bg-opacity-*`), text and buttons on top; fields `title`, `lead`, `buttons`, `image`, `overlay`, `align`, `height` (`sm`, `md`, `lg`, `full`), `heading`. Bootstrap classes only. Docs in `docs/blocks/hero-full.md`, example in the exampleSite.
@@ -36,7 +38,7 @@ All **future changes specific to Felmdrav** will continue to be documented in th
 - Block `faq`: questions and answers as a Bootstrap accordion (`items` with `question`, `answer` as Markdown; `open_first`, `always_open`, `flush`, `heading`; questions use the next heading level). IDs unique per page and block, so several FAQ blocks work on one page. Docs in `docs/blocks/faq.md`, example in the exampleSite.
 - Style keys `stats.section`, `stats.item`, `steps.section`, `steps.list`, `faq.section` in `helpers/style.html`.
 - Style key `single.header` in `helpers/style.html`: space below the title of single pages; `classic` keeps `mb-3`, `modern` uses `mb-4`.
-- Bootswatch variant `boot26` (`params.theme.bootstrap_theme = "boot26"`): neutral base with an indigo accent, rounder corners, softer shadows, larger type, system fonts only (no web fonts). Selectable in the theme switcher of the exampleSite.
+- Bootswatch variant `boot26` (`params.theme.bootstrap_theme = "boot26"`): neutral base with an indigo accent, rounder corners, softer shadows, larger type, lighter accent in dark mode, system fonts only (no web fonts). Selectable in the theme switcher of the exampleSite.
 - exampleSite: Bootswatch variant `versa` is now selectable in the theme switcher.
 - Navbar style `modern` (`params.navbar.style = "modern"`, partial `header_modern.html`): sticky, translucent bar with centered menu that follows color mode and Bootswatch variant; optional floating pill (`params.navbar.float`) and call-to-action button (`params.navbar.cta` with `text`, `url` or `ref`, `style`, `pill`; also per language). The text color is derived from the page background, so links stay readable in all Bootswatch variants. Default stays `fixed-top`.
 - Local fonts: `[[params.fonts.local]]` entries (`family`, `src`, `weight`, `style`, `unicode_range`, `preload`) write `@font-face` rules for `woff2` files in `static/` or `assets/` (partial `fonts.html`).
@@ -51,6 +53,11 @@ All **future changes specific to Felmdrav** will continue to be documented in th
 - Option `params.theme.css_vars`: map of CSS variables written into the `<head>` (only if set), e.g. `"--bs-border-radius" = "1rem"`.
 - Partial `header.html`: picks the navbar variant (was part of `baseof.html`), so sites can override the whole header in one place.
 - exampleSite: panel at the bottom of every page to switch Bootswatch theme and navbar variant live (header with image, fixed top, modern bar, modern floating); it replaces the theme picker in the navbar and slides in on the first page of a visit. The choice applies to all pages and can be shared as a link (`?navbar=modern&theme=boot26`). The light/dark toggle and the call-to-action button are enabled, and jQuery is no longer used.
+
+### Changed
+
+- Post titles in lists use the heading color of the Bootstrap/Bootswatch theme (class `text-reset`) instead of `link-body-emphasis`: dark gray instead of black with default Bootstrap, and no fade on hover.
+- exampleSite: the page "Components" no longer sets its own navbar style; use the panel instead.
 
 ### Fixed
 
@@ -101,6 +108,10 @@ All **future changes specific to Felmdrav** will continue to be documented in th
 - Remove Font Awesome, replaced by Bootstrap Icons
 - Migration to new Hugo template structure
 - Use Hugo Pipes
+
+---
+
+**The versions below belong to Tikva**, the predecessor of Felmdrav, and have their own numbering.
 
 ## 0.4.0 - 2023-02-16
 

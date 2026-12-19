@@ -147,9 +147,18 @@ On multilingual sites, set the button per language in
 
 The bar uses the page background (`bg-body`), so it follows the color mode and
 the Bootswatch variant. The text color is derived from that background instead
-of the variant's navbar colors, so the links stay readable in every variant. `color_scheme`, `bg_scheme`, `background_color`,
-`text_alignment` and `adjust_header` have no effect in this style. `brand_image`
-works as in `fixed-top`.
+of the variant's navbar colors, so the links stay readable in every variant.
+`color_scheme`, `bg_scheme`, `background_color`, `text_alignment` and
+`adjust_header` have no effect in this style. `brand_image` works as in
+`fixed-top`.
+
+#### Own header
+
+The partial `header.html` picks the navbar style. To use a header of your own,
+put a file with the same name into `layouts/_partials/` of your site. The
+`exampleSite` does this for its live navbar switcher.
+
+#### Language links
 
 Multilingual sites also get `<link rel="alternate" hreflang="…">` tags in the
 `<head>` for all translations of the current page.
@@ -268,7 +277,10 @@ a page with blocks, `btn-primary` and `btn-outline-secondary`):
   kunsch, minim, sonic; zephyr (outline secondary label invisible).
 - **No real effect:** cyborg, darkly, slate, slate_accessibility_ready, solar,
   superhero and vapor are dark in both modes; quartz keeps its colorful
-  gradient background.
+  gradient background. In light mode, footer, subfooter and sidebars of these
+  variants get a shade of the page background instead of Bootstrap's light
+  gray, so their text stays readable. Backgrounds set in the configuration are
+  not changed.
 
 #### Style
 

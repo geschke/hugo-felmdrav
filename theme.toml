@@ -1,5 +1,5 @@
 # Name       : Felmdrav
-# Version    : 0.3.0
+# Version    : 0.4.0
 # Released   : 2026-12-19
 
 name = "Felmdrav"
@@ -24,7 +24,8 @@ features = [
   "two sidebars",
   "multiple header layouts",
   "highly configurable",
-  "reusable content blocks"
+  "reusable content blocks",
+  "light and dark mode"
 ]
 
 
