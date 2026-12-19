@@ -32,7 +32,7 @@ Most layout behavior is controlled through clear configuration options, avoiding
 * Integration of **Bootstrap Icons** (no Font Awesome dependency)
 * Multiple built-in visual styles, including selected **Bootswatch** themes
 * Optional light/dark/auto color mode (Bootstrap `data-bs-theme`) with a navbar toggle
-* Two styles: `classic` (default) and `modern` (rounder, softer, more spacing), built from Bootstrap utilities and CSS variables; fine-tuning via `params.theme.css_vars`
+* Two styles: `classic` (default) and `modern` (rounder, shadows, more spacing), built from Bootstrap utility classes only; rounding and shadow adjustable per block (`rounded`, `shadow`), Bootstrap variables via `params.theme.css_vars`
 * Reusable **content blocks** (e.g. hero sections, feature/icon blocks)
 * Context-aware **content listing system** with recursive sections, sorting, and aggregation via front matter
 * Customizable typography settings, including **Google Fonts** support

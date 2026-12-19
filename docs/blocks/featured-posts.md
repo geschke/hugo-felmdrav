@@ -172,6 +172,13 @@ The label shown above the title is resolved as follows:
 3. No label, if neither exists
 
 
+### Rounding and Shadow
+
+`rounded` and `shadow` set the corners and the shadow of the post items, in the
+block's front matter, per section or as `block` shortcode parameters
+(e.g. `rounded="0"`, `shadow="lg"`). Without them the style's defaults apply.
+Values: see [Rounding and shadows](README.md#rounding-and-shadows).
+
 ### Notes
 
 * Manual items always take precedence over automatically selected content.

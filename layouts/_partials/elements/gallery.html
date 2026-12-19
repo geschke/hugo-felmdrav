@@ -80,7 +80,7 @@
             <img src="{{ $p.thumb.src }}"
               {{- with $p.thumb.srcset }} srcset="{{ . }}" sizes="{{ $sizes }}"{{ end }}
               {{- with $p.thumb.width }} width="{{ . }}" height="{{ $p.thumb.height }}"{{ end }}
-              class="{{ partialCached "helpers/style.html" "gallery.thumb" "gallery.thumb" }}{{ if $ratio }} w-100 h-100 object-fit-cover{{ end }}"
+              class="{{ partial "helpers/decor.html" (dict "key" "gallery.thumb" "block" $block "section" $sec) }}{{ if $ratio }} w-100 h-100 object-fit-cover{{ end }}"
               alt="{{ $p.alt }}" loading="lazy">
           {{- if $ratio }}
           </div>

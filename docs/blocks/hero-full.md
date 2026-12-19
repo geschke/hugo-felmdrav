@@ -69,6 +69,13 @@ own values:
 {{< block type="hero-full" content="blocks/hero" height="lg" overlay="75" >}}
 ```
 
+### Rounding and Shadow
+
+`rounded` and `shadow` set the corners and the shadow of the block (the image area), in the
+block's front matter, per section or as `block` shortcode parameters
+(e.g. `rounded="0"`, `shadow="lg"`). Without them the style's defaults apply.
+Values: see [Rounding and shadows](README.md#rounding-and-shadows).
+
 ### Example
 
 ```

@@ -4,9 +4,10 @@
   Fields: title, text (Markdown; if empty, the Markdown content of the block
   bundle is used), buttons (as in hero-split), style (Bootstrap background
   class, default "text-bg-primary"), align (start, center; default center),
-  rounded (true/false, default true), heading (h2 default, h1-h6).
-  style, align, rounded and heading can also be set per section or block
-  shortcode call.
+  rounded and shadow (see helpers/decor.html; rounded true/false as before),
+  heading (h2 default, h1-h6).
+  style, align, rounded, shadow and heading can also be set per section or
+  block shortcode call.
 */ -}}
 {{- $root := .root -}}
 {{- $sec := .section | default dict -}}
@@ -29,19 +30,13 @@
 {{- $align := $sec.align | default ($block.Params.align | default "center") -}}
 {{- if not (in (slice "start" "center") $align) -}}{{- $align = "center" -}}{{- end -}}
 
-{{- /* rounded: false is a valid value, so check for presence */ -}}
-{{- $rounded := true -}}
-{{- if isset $block.Params "rounded" -}}{{- $rounded = $block.Params.rounded -}}{{- end -}}
-{{- if isset $sec "rounded" -}}{{- $rounded = index $sec "rounded" -}}{{- end -}}
-{{- $rounded = not (in (slice false "false") $rounded) -}}
-
 {{- $heading := $sec.heading | default ($block.Params.heading | default "h2") -}}
 {{- if not (in (slice "h1" "h2" "h3" "h4" "h5" "h6") $heading) -}}{{- $heading = "h2" -}}{{- end -}}
 
 {{- /* Buttons on a colored band: light buttons, unless the band itself is light */ -}}
 {{- $btnDefault := cond (or (in $bg "light") (in $bg "body")) "primary" "light" -}}
 
-<section class="{{ partialCached "helpers/style.html" "cta.section" "cta.section" }} {{ $bg }}{{ if $rounded }} {{ partialCached "helpers/style.html" "cta.rounded" "cta.rounded" }}{{ end }}{{ if eq $align "center" }} text-center{{ end }}">
+<section class="{{ partialCached "helpers/style.html" "cta.section" "cta.section" }} {{ $bg }} {{ partial "helpers/decor.html" (dict "key" "cta.band" "block" $block "section" $sec) }}{{ if eq $align "center" }} text-center{{ end }}">
   {{- if $title }}
   {{ printf "<%s class=\"fw-bold mb-3\">" $heading | safeHTML }}{{ $title }}{{ printf "</%s>" $heading | safeHTML }}
   {{- end }}

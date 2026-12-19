@@ -59,7 +59,7 @@
 {{- $justify := dict "start" "justify-content-start" "center" "justify-content-center" "end" "justify-content-end" -}}
 {{- $buttonJustify := dict "start" "" "center" " justify-content-center" "end" " justify-content-end" -}}
 
-<section class="position-relative overflow-hidden d-flex align-items-center {{ partialCached "helpers/style.html" "hero-full.section" "hero-full.section" }}{{ with $heightClass }} {{ . }}{{ end }}"
+<section class="position-relative overflow-hidden d-flex align-items-center {{ partial "helpers/decor.html" (dict "key" "hero-full.section" "block" $block "section" $sec) }}{{ with $heightClass }} {{ . }}{{ end }}"
   {{- with $minHeight }} style="min-height: {{ . }}"{{ end }}>
 
   {{- if $hasImage }}

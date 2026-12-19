@@ -230,7 +230,7 @@
           {{- end -}}
 
           <div class="col">
-            <div class="{{ partialCached "helpers/style.html" "featured-posts.item" "featured-posts.item" }}">
+            <div class="{{ partial "helpers/decor.html" (dict "key" "featured-posts.item" "block" $block "section" $sec) }}">
 
               {{- /* Mobile / tablet: text only (no image), like Bootstrap example. */ -}}
               <div class="d-lg-none p-4 d-flex flex-column position-static">

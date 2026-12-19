@@ -6,8 +6,9 @@
 
   "classic" returns exactly the classes the templates used before styles
   existed, so classic pages look unchanged. "modern" adds Bootstrap
-  utilities (rounder corners, soft shadows, more spacing); the matching CSS
-  variable overrides live under html[data-fd-style="modern"] in felmdrav.css.
+  utilities (rounder corners, shadows, more spacing). Radius and shadow sizes
+  stay those of the Bootstrap or Bootswatch theme. Blocks can override the
+  rounded-* and shadow-* classes per block or section via helpers/decor.html.
   An unknown style falls back to "classic"; an unknown key returns "".
   Called with "name" instead of a key, it returns the active style name.
 */ -}}
@@ -26,7 +27,7 @@
   "hero-full.section"         (dict "classic" "mb-5"                            "modern" "mb-5 rounded-4 shadow")
 
   "cta.section"               (dict "classic" "p-4 p-md-5 mb-5"                 "modern" "p-4 p-md-5 my-5")
-  "cta.rounded"               (dict "classic" "rounded-3"                       "modern" "rounded-4 shadow-sm")
+  "cta.band"                  (dict "classic" "rounded-3"                       "modern" "rounded-4 shadow-sm")
 
   "gallery.section"           (dict "classic" "mb-1 py-3"                       "modern" "mb-3 py-4")
   "gallery.thumb"             (dict "classic" "img-fluid rounded"               "modern" "img-fluid rounded-4 shadow-sm")

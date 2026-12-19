@@ -67,7 +67,7 @@
               sizes="(min-width: 1400px) 880px, (min-width: 992px) 67vw, (min-width: 768px) 83vw, 100vw"
               {{- end }}
               {{- with $data.width }} width="{{ . }}" height="{{ $data.height }}"{{ end }}
-              class="{{ partialCached "helpers/style.html" "hero-centered.image" "hero-centered.image" }}"
+              class="{{ partial "helpers/decor.html" (dict "key" "hero-centered.image" "block" $block "section" $sec) }}"
               alt="{{ $alt }}"
               loading="lazy">
           {{- "" -}}

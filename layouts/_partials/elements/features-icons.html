@@ -32,7 +32,7 @@
       <div class="col d-flex flex-column gap-2">
         {{- if $icon -}}
         <div
-          class="feature-icon d-inline-flex align-items-center justify-content-center fs-3 text-body-emphasis bg-body-secondary {{ partialCached "helpers/style.html" "features-icons.icon" "features-icons.icon" }} align-self-start">
+          class="feature-icon d-inline-flex align-items-center justify-content-center fs-3 text-body-emphasis bg-body-secondary {{ partial "helpers/decor.html" (dict "key" "features-icons.icon" "block" $block "section" $sec) }} align-self-start">
           <i class="{{ $icon }} fs-1" aria-hidden="true"></i>
         </div>
         {{- end -}}

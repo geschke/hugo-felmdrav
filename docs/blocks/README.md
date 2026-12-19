@@ -110,6 +110,44 @@ This design keeps responsibilities clean:
 * **theme/layout authors** implement and style block templates under `layouts/_partials/elements/…`
 
 
+## Rounding and shadows
+
+Blocks with a visible element (image, card, band, icon square) accept two
+optional fields, `rounded` and `shadow`. They can be set in the block's front
+matter, per section in `home.sections` or as `block` shortcode parameters; the
+section value wins. Without them, the defaults of the active style
+(`params.theme.style`) apply.
+
+| Field | Value | Bootstrap class |
+|---|---|---|
+| `rounded` | `false`, `0` or `none` | `rounded-0` (square) |
+| | `1` … `5` | `rounded-1` … `rounded-5` |
+| | `true` | the style's default rounding (or `rounded`) |
+| | `pill`, `circle` | `rounded-pill`, `rounded-circle` |
+| `shadow` | `false` or `none` | `shadow-none` |
+| | `sm`, `lg` | `shadow-sm`, `shadow-lg` |
+| | `true` | the style's default shadow (or `shadow`) |
+
+```yaml
+---
+title: "Screenshots"
+rounded: 2
+shadow: "lg"
+---
+```
+
+```md
+{{< block type="hero-split" content="blocks/intro" rounded="0" shadow="none" >}}
+```
+
+The actual radius and shadow sizes are Bootstrap's, as defined by the
+Bootstrap or Bootswatch theme. To change them site-wide, set Bootstrap's
+variables with `params.theme.css_vars` (see
+[Configuration](../configuration.md)), e.g. `"--bs-border-radius-xl" = "1rem"`.
+Unknown values give a build warning and are ignored. Templates get these
+classes from the partial `helpers/decor.html`.
+
+
 ## Blocks Reference
 
 * **[`featured-posts`](featured-posts.md)**

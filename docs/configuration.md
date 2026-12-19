@@ -245,22 +245,24 @@ a page with blocks, `btn-primary` and `btn-outline-secondary`):
 
 - `style`  
   `"classic"` (default) or `"modern"`. `classic` is the look of earlier
-  versions and stays unchanged. `modern` uses Bootstrap's own means: rounder
-  corners for cards, images and buttons, soft shadows, more space between
-  blocks, a navbar with a light shadow and a footer with a fine top border.
-  Linked cards lift slightly on hover (not with reduced motion). The theme
-  sets `data-fd-style="…"` on the `<html>` element; an unknown value counts
-  as `classic`.
+  versions and stays unchanged. `modern` adds Bootstrap utility classes:
+  rounder corners for cards and images (`rounded-4`), shadows, more space
+  between blocks, a navbar with a light shadow and a footer with a fine top
+  border. Linked cards lift slightly on hover (not with reduced motion). The
+  theme sets `data-fd-style="…"` on the `<html>` element; an unknown value
+  counts as `classic`.
 
-  `modern` works with every Bootswatch variant, because it only changes
-  Bootstrap's CSS variables (`--bs-border-radius*`, `--bs-box-shadow*`) and
-  adds utility classes; colors are not touched. The classes per block come
-  from the partial `helpers/style.html`.
+  Neither style changes Bootstrap's CSS variables: radius and shadow sizes,
+  buttons and form controls look as defined by the Bootstrap or Bootswatch
+  theme, colors are not touched. The classes per block come from the partial
+  `helpers/style.html`; single blocks can override rounding and shadow with
+  `rounded` and `shadow` (see [Blocks](blocks/README.md#rounding-and-shadows)).
 
 - `css_vars`  
   Optional map of CSS variables, written into a `<style>` block in the
-  `<head>` only if set. Use it to fine-tune Bootstrap's variables for either
-  style; the values win over those of `modern`. Names must start with `--`
+  `<head>` only if set. Use it to change Bootstrap's variables site-wide,
+  e.g. the radius behind `rounded-4` (`--bs-border-radius-xl`) or the
+  shadows. Names must start with `--`
   (others are ignored with a warning); Hugo lowercases the keys.
 
 ```toml
@@ -268,7 +270,7 @@ a page with blocks, `btn-primary` and `btn-outline-secondary`):
 style = "modern"
 
 [params.theme.css_vars]
-"--bs-border-radius" = "1rem"
+"--bs-border-radius-xl" = "1rem"
 "--bs-box-shadow" = "0 .75rem 2rem rgba(0, 0, 0, .12)"
 ```
 

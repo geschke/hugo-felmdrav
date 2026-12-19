@@ -57,6 +57,13 @@ Configured via front matter only.
   site's `assets/` folder, otherwise used as a regular path or URL
   (see [Image Processing](../images.md#where-images-are-looked-up)).
 
+### Rounding and Shadow
+
+`rounded` and `shadow` set the corners and the shadow of the image, in the
+block's front matter, per section or as `block` shortcode parameters
+(e.g. `rounded="0"`, `shadow="lg"`). Without them the style's defaults apply.
+Values: see [Rounding and shadows](README.md#rounding-and-shadows).
+
 ### Example
 
 ```

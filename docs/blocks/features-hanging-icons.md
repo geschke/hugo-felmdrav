@@ -63,6 +63,13 @@ Links are rendered as small Bootstrap buttons.
   Defaults to `true`.
 
 
+### Rounding and Shadow
+
+`rounded` and `shadow` set the corners and the shadow of the icon squares, in the
+block's front matter, per section or as `block` shortcode parameters
+(e.g. `rounded="0"`, `shadow="lg"`). Without them the style's defaults apply.
+Values: see [Rounding and shadows](README.md#rounding-and-shadows).
+
 ### Example
 
 ```

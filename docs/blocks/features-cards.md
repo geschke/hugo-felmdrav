@@ -100,6 +100,13 @@ If present, these override the block-level defaults for that specific card.
 
 
 
+### Rounding and Shadow
+
+`rounded` and `shadow` set the corners and the shadow of the cards, in the
+block's front matter, per section or as `block` shortcode parameters
+(e.g. `rounded="0"`, `shadow="lg"`). Without them the style's defaults apply.
+Values: see [Rounding and shadows](README.md#rounding-and-shadows).
+
 ### Notes
 
 * If no `link` is defined, the card is rendered as a non-clickable element.

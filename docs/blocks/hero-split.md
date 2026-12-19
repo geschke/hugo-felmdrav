@@ -78,6 +78,13 @@ parameters of the `block` shortcode; these override the block's own values:
 {{< block type="hero-split" content="blocks/ruin" position="start" >}}
 ```
 
+### Rounding and Shadow
+
+`rounded` and `shadow` set the corners and the shadow of the image, in the
+block's front matter, per section or as `block` shortcode parameters
+(e.g. `rounded="0"`, `shadow="lg"`). Without them the style's defaults apply.
+Values: see [Rounding and shadows](README.md#rounding-and-shadows).
+
 ### Example
 
 ```

@@ -1,0 +1,74 @@
+{{- /*
+  Style classes of a block element, with optional "rounded" and "shadow"
+  overrides from the block's front matter or the section (home.sections
+  entry or block shortcode parameters; the section wins).
+
+  Usage:
+    class="{{ partial "helpers/decor.html" (dict "key" "hero-split.image" "block" $block "section" $sec) }}"
+
+  The default classes come from helpers/style.html (per params.theme.style).
+  Only the rounded-* and shadow-* classes are replaced; all other classes stay.
+
+  rounded:  false / 0 / "none"   -> rounded-0
+            1 ... 5              -> rounded-1 ... rounded-5
+            true                 -> the style's default rounding, or "rounded"
+            "pill", "circle"     -> rounded-pill, rounded-circle
+  shadow:   false / "none"       -> shadow-none
+            "sm", "lg"           -> shadow-sm, shadow-lg
+            true                 -> the style's default shadow, or "shadow"
+  Without a value the style's defaults stay. Unknown values give a warning
+  and are ignored. Radius and shadow sizes are Bootstrap's, as set by the
+  Bootstrap or Bootswatch theme (or params.theme.css_vars).
+*/ -}}
+{{- $key := .key -}}
+{{- $block := .block -}}
+{{- $sec := .section | default dict -}}
+{{- $base := partialCached "helpers/style.html" $key $key -}}
+{{- $classes := split $base " " -}}
+
+{{- /* Values: section first, then block (false is a valid value) */ -}}
+{{- $values := dict -}}
+{{- range $name := slice "rounded" "shadow" -}}
+  {{- if isset $sec $name -}}
+    {{- $values = merge $values (dict $name (index $sec $name)) -}}
+  {{- else if and $block (isset $block.Params $name) -}}
+    {{- $values = merge $values (dict $name (index $block.Params $name)) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- range $name, $raw := $values -}}
+  {{- $v := lower (printf "%v" $raw) -}}
+  {{- $prefix := $name -}}
+  {{- $own := slice -}}
+  {{- $rest := slice -}}
+  {{- range $classes -}}
+    {{- if or (eq . $prefix) (hasPrefix . (printf "%s-" $prefix)) -}}
+      {{- $own = $own | append . -}}
+    {{- else if . -}}
+      {{- $rest = $rest | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $new := "" -}}
+  {{- $valid := true -}}
+  {{- if eq $name "rounded" -}}
+    {{- if in (slice "false" "0" "none") $v -}}{{- $new = "rounded-0" -}}
+    {{- else if in (slice "1" "2" "3" "4" "5" "pill" "circle") $v -}}{{- $new = printf "rounded-%s" $v -}}
+    {{- else if eq $v "true" -}}{{- $new = cond (gt (len $own) 0) (delimit $own " ") "rounded" -}}
+    {{- else -}}{{- $valid = false -}}
+    {{- end -}}
+  {{- else -}}
+    {{- if in (slice "false" "0" "none") $v -}}{{- $new = "shadow-none" -}}
+    {{- else if in (slice "sm" "lg") $v -}}{{- $new = printf "shadow-%s" $v -}}
+    {{- else if eq $v "true" -}}{{- $new = cond (gt (len $own) 0) (delimit $own " ") "shadow" -}}
+    {{- else -}}{{- $valid = false -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if $valid -}}
+    {{- $classes = $rest | append $new -}}
+  {{- else -}}
+    {{- $where := $key -}}
+    {{- with $block -}}{{- $where = .Path -}}{{- end -}}
+    {{- warnf "%s: %s %q is not valid (rounded: false, 0-5, true, pill, circle; shadow: false, sm, true, lg); ignored" $where $name $v -}}
+  {{- end -}}
+{{- end -}}
+{{- return delimit $classes " " -}}

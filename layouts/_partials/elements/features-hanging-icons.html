@@ -31,7 +31,7 @@
 
           <div class="col d-flex align-items-start">
             {{- if $icon -}}
-              <div class="feature-hanging-icon icon-square text-body-emphasis bg-body-secondary d-inline-flex align-items-center justify-content-center fs-3 flex-shrink-0 me-3 {{ partialCached "helpers/style.html" "features-hanging-icons.icon" "features-hanging-icons.icon" }}">
+              <div class="feature-hanging-icon icon-square text-body-emphasis bg-body-secondary d-inline-flex align-items-center justify-content-center fs-3 flex-shrink-0 me-3 {{ partial "helpers/decor.html" (dict "key" "features-hanging-icons.icon" "block" $block "section" $sec) }}">
                 <i class="{{ $icon }}" aria-hidden="true"></i>
               </div>
             {{- end -}}

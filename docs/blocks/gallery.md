@@ -67,6 +67,13 @@ page or as `block` shortcode parameters:
 {{< block type="gallery" content="blocks/screenshots" columns="4" ratio="16x9" >}}
 ```
 
+### Rounding and Shadow
+
+`rounded` and `shadow` set the corners and the shadow of the thumbnails, in the
+block's front matter, per section or as `block` shortcode parameters
+(e.g. `rounded="0"`, `shadow="lg"`). Without them the style's defaults apply.
+Values: see [Rounding and shadows](README.md#rounding-and-shadows).
+
 ### Example
 
 ```

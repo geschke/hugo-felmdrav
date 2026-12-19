@@ -45,17 +45,28 @@ Call-to-action band with a title, a short text and buttons, on a colored backgro
   `center` (default) or `start`.
 
 * **rounded**
-  Rounded corners: `true` (default) or `false`.
+  Corners of the band: `true` (default, the style's rounding), `false`
+  (square) or a Bootstrap level, see below.
+
+* **shadow**
+  Shadow of the band, see below. *(optional)*
 
 * **heading**
   HTML element for the title: `h2` (default) or `h1`, `h3` … `h6`.
 
-`style`, `align`, `rounded` and `heading` can also be given per section on
+`style`, `align`, `rounded`, `shadow` and `heading` can also be given per section on
 the home page or as `block` shortcode parameters:
 
 ```md
 {{< block type="cta" content="blocks/download" style="text-bg-dark" rounded="false" >}}
 ```
+
+### Rounding and Shadow
+
+`rounded` and `shadow` set the corners and the shadow of the band, in the
+block's front matter, per section or as `block` shortcode parameters
+(e.g. `rounded="0"`, `shadow="lg"`). Without them the style's defaults apply.
+Values: see [Rounding and shadows](README.md#rounding-and-shadows).
 
 ### Example
 

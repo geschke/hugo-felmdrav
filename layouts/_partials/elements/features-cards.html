@@ -56,7 +56,7 @@
 
       <div class="col">
         <div
-          class="card card-cover {{ if $href }}position-relative{{ end }} {{ partialCached "helpers/style.html" "features-cards.card" "features-cards.card" }} {{ $cardClasses }}"
+          class="card card-cover {{ if $href }}position-relative{{ end }} {{ partial "helpers/decor.html" (dict "key" "features-cards.card" "block" $block "section" $sec) }} {{ $cardClasses }}"
 
           {{- if $bg -}} style="background-image: url('{{ $bg }}');" {{- end -}}>
           {{- if $href -}}
