@@ -4,7 +4,9 @@
 [Hero Centered](hero-centered.md) ·
 [Features Icons](features-icons.md) ·
 [Features Hanging Icons](features-hanging-icons.md) ·
-[Features Cards](features-cards.md)
+[Features Cards](features-cards.md) ·
+[Hero Full](hero-full.md) ·
+[CTA](cta.md)
 
 
 

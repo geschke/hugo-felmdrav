@@ -1,0 +1,32 @@
+{{- /*
+  Button row for blocks (same button fields as hero-split).
+
+  Usage:
+    {{ partial "helpers/buttons.html" (dict "root" $root "buttons" $buttons "default_style" "primary" "class" "d-flex flex-wrap gap-2") }}
+
+  Each button: text, style (Bootstrap button variant, e.g. "primary",
+  "outline-light"; default: default_style), and ref (page reference) or url.
+  Buttons without text or target are skipped; nothing is output if none is left.
+*/ -}}
+{{- $root := .root -}}
+{{- $defaultStyle := .default_style | default "primary" -}}
+{{- $links := slice -}}
+{{- range $btn := .buttons | default slice -}}
+  {{- $text := $btn.text | default "" -}}
+  {{- $href := "" -}}
+  {{- with $btn.ref -}}
+    {{- $href = relref $root . -}}
+  {{- else -}}
+    {{- with $btn.url -}}{{- $href = . -}}{{- end -}}
+  {{- end -}}
+  {{- if and $text $href -}}
+    {{- $links = $links | append (dict "text" $text "href" $href "style" ($btn.style | default $defaultStyle)) -}}
+  {{- end -}}
+{{- end -}}
+{{- with $links -}}
+<div class="{{ $.class | default "d-flex flex-wrap gap-2" }}">
+  {{- range . }}
+  <a class="btn btn-{{ .style }} btn-lg px-4" href="{{ .href }}">{{ .text }}</a>
+  {{- end }}
+</div>
+{{- end -}}

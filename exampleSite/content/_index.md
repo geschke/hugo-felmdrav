@@ -7,6 +7,8 @@ home:
       content: blocks/hero-b
     - type: hero-split
       content: blocks/hero-a
+    - type: hero-full
+      content: blocks/hero-full-a
     #- type: hero-split
     #  content: blocks/hero-b
     - type: features-icons
@@ -18,6 +20,8 @@ home:
     - type: features-cards
       content: blocks/features-cards-a
       columns: 3
+    - type: cta
+      content: blocks/cta-a
 #- type: latest-posts
     #  count: 6
 date: 2025-12-12T10:00:00+01:00

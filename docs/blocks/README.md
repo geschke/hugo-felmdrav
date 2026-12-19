@@ -4,7 +4,9 @@
 [Hero Centered](hero-centered.md) ·
 [Features Icons](features-icons.md) ·
 [Features Hanging Icons](features-hanging-icons.md) ·
-[Features Cards](features-cards.md)
+[Features Cards](features-cards.md) ·
+[Hero Full](hero-full.md) ·
+[CTA](cta.md)
 
 
 
@@ -126,6 +128,12 @@ This design keeps responsibilities clean:
 
 * **[`features-cards`](features-cards.md)**
   Card-based feature grid with optional images and links.
+
+* **[`hero-full`](hero-full.md)**
+  Full-width hero with background image, overlay and text on top.
+
+* **[`cta`](cta.md)**
+  Call-to-action band with title, text and buttons.
 
 
 --- 

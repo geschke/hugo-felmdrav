@@ -1,0 +1,95 @@
+{{- /*
+  Block "hero-full": hero with a background image, a darkening overlay and
+  text on top. Bootstrap classes only (position, object-fit, bg-opacity).
+  Fields: title, lead, buttons, image (src, alt; empty alt = decorative),
+  overlay (0, 25, 50, 75; default 50), align (start, center, end; default
+  center), height (sm, md, lg, full; default md), heading (h1 default, h2-h6).
+  overlay, align, height and heading can also be set per section or block
+  shortcode call. The Markdown content of the block bundle goes below the lead.
+*/ -}}
+{{- $root := .root -}}
+{{- $sec := .section | default dict -}}
+{{- $block := .block -}}
+
+{{- if not $block -}}
+  {{- return -}}
+{{- end -}}
+
+{{- $title := $block.Title | default "" -}}
+{{- $lead := $block.Params.lead | default "" -}}
+{{- $buttons := $block.Params.buttons | default (slice) -}}
+
+{{- /* Image: a map (src, alt) or a plain path */ -}}
+{{- $img := $block.Params.image -}}
+{{- $src := "" -}}
+{{- $alt := "" -}}
+{{- if reflect.IsMap $img -}}
+  {{- $src = $img.src | default "" -}}
+  {{- $alt = $img.alt | default "" -}}
+{{- else if $img -}}
+  {{- $src = $img -}}
+{{- end -}}
+{{- $data := partial "helpers/image-data.html" (dict "page" $block "src" $src) -}}
+
+{{- /* Settings: section/shortcode value wins over the block's own (0 is a valid overlay) */ -}}
+{{- $overlay := 50 -}}
+{{- if isset $block.Params "overlay" -}}{{- $overlay = int $block.Params.overlay -}}{{- end -}}
+{{- if isset $sec "overlay" -}}{{- $overlay = int (index $sec "overlay") -}}{{- end -}}
+{{- if not (in (slice 0 25 50 75) $overlay) -}}
+  {{- warnf "hero-full %q: overlay %d is not one of 0, 25, 50, 75; using 50" $block.Path $overlay -}}
+  {{- $overlay = 50 -}}
+{{- end -}}
+
+{{- $align := $sec.align | default ($block.Params.align | default "center") -}}
+{{- if not (in (slice "start" "center" "end") $align) -}}{{- $align = "center" -}}{{- end -}}
+
+{{- $height := $sec.height | default ($block.Params.height | default "md") -}}
+{{- $heightClass := "" -}}
+{{- $minHeight := "" -}}
+{{- if eq $height "full" -}}{{- $heightClass = "min-vh-100" -}}
+{{- else if eq $height "lg" -}}{{- $minHeight = "75vh" -}}
+{{- else if eq $height "sm" -}}{{- $minHeight = "" -}}
+{{- else -}}{{- $minHeight = "50vh" -}}
+{{- end -}}
+
+{{- $heading := $sec.heading | default ($block.Params.heading | default "h1") -}}
+{{- if not (in (slice "h1" "h2" "h3" "h4" "h5" "h6") $heading) -}}{{- $heading = "h1" -}}{{- end -}}
+
+{{- $hasImage := ne $data.src "" -}}
+{{- $justify := dict "start" "justify-content-start" "center" "justify-content-center" "end" "justify-content-end" -}}
+{{- $buttonJustify := dict "start" "" "center" " justify-content-center" "end" " justify-content-end" -}}
+
+<section class="position-relative overflow-hidden d-flex align-items-center {{ partialCached "helpers/style.html" "hero-full.section" "hero-full.section" }}{{ with $heightClass }} {{ . }}{{ end }}"
+  {{- with $minHeight }} style="min-height: {{ . }}"{{ end }}>
+
+  {{- if $hasImage }}
+  <img src="{{ $data.src }}"
+    {{- with $data.srcset }} srcset="{{ . }}" sizes="(min-width: 1400px) 1320px, 100vw"{{ end }}
+    {{- with $data.width }} width="{{ . }}" height="{{ $data.height }}"{{ end }}
+    class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" alt="{{ $alt }}">
+    {{- if gt $overlay 0 }}
+  <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-{{ $overlay }}" aria-hidden="true"></div>
+    {{- end }}
+  {{- end }}
+
+  <div class="position-relative w-100 px-4 px-md-5 py-5{{ if $hasImage }} text-white{{ end }}">
+    <div class="row {{ index $justify $align }}">
+      <div class="col-lg-8 text-{{ $align }}">
+        {{- if $title }}
+        {{ printf "<%s class=\"display-5 fw-bold lh-1 mb-3\">" $heading | safeHTML }}{{ $title }}{{ printf "</%s>" $heading | safeHTML }}
+        {{- end }}
+        {{- with $lead }}
+        <p class="lead mb-4">{{ . }}</p>
+        {{- end }}
+        {{- with $block.Content }}
+        <div class="hero-body mb-4">{{ . }}</div>
+        {{- end }}
+        {{- partial "helpers/buttons.html" (dict
+              "root" $root
+              "buttons" $buttons
+              "default_style" (cond $hasImage "light" "primary")
+              "class" (printf "d-flex flex-wrap gap-2%s" (index $buttonJustify $align))) }}
+      </div>
+    </div>
+  </div>
+</section>
