@@ -1,0 +1,165 @@
+{{- /*
+  Block "gallery": grid of thumbnails; a click opens a Bootstrap modal with a
+  carousel at the clicked image. Without JavaScript every thumbnail links to
+  the large image file.
+  Fields: title, items (src, alt, caption), columns (default 3), ratio
+  (optional: "1x1", "4x3", "16x9", "21x9"; thumbnails are cropped to it;
+  "none" switches off a ratio set in the block from a section or shortcode),
+  heading (h2 default). columns, ratio and heading can also be set per
+  section or block shortcode call. The Markdown content of the block bundle is
+  rendered below the title.
+  Images are looked up like all block images (block resource, assets/, path
+  as given). Thumbnails are scaled down even without params.images.format
+  ("always" in helpers/image-data.html); with it, they use the web format.
+*/ -}}
+{{- $root := .root -}}
+{{- $sec := .section | default dict -}}
+{{- $block := .block -}}
+
+{{- if not $block -}}
+  {{- return -}}
+{{- end -}}
+
+{{- $title := $block.Title | default "" -}}
+{{- $items := $block.Params.items | default (slice) -}}
+
+{{- $cols := int ($sec.columns | default ($block.Params.columns | default 3)) -}}
+{{- if lt $cols 1 -}}{{- $cols = 1 -}}{{- end -}}
+{{- if gt $cols 6 -}}{{- $cols = 6 -}}{{- end -}}
+
+{{- $ratio := $sec.ratio | default ($block.Params.ratio | default "") -}}
+{{- if eq $ratio "none" -}}{{- $ratio = "" -}}{{- end -}}
+{{- if and $ratio (not (in (slice "1x1" "4x3" "16x9" "21x9") $ratio)) -}}
+  {{- warnf "gallery %q: ratio %q is not one of 1x1, 4x3, 16x9, 21x9; ignored" $block.Path $ratio -}}
+  {{- $ratio = "" -}}
+{{- end -}}
+
+{{- $heading := $sec.heading | default ($block.Params.heading | default "h2") -}}
+{{- if not (in (slice "h1" "h2" "h3" "h4" "h5" "h6") $heading) -}}{{- $heading = "h2" -}}{{- end -}}
+
+{{- /* IDs unique per page, block and section settings */ -}}
+{{- $id := printf "gallery-%s" (substr (md5 (printf "%s|%s|%s" $root.RelPermalink $block.Path (jsonify $sec))) 0 10) -}}
+
+{{- /* Thumbnail width in the grid, for sizes */ -}}
+{{- $sizes := printf "(min-width: 1400px) %dpx, (min-width: 992px) %.1fvw, (min-width: 576px) 50vw, 100vw" (div 1320 $cols) (div 100.0 $cols) -}}
+
+{{- /* Resolve all images first */ -}}
+{{- $pics := slice -}}
+{{- range $it := $items -}}
+  {{- $src := $it.src | default "" -}}
+  {{- if not $src -}}{{- continue -}}{{- end -}}
+  {{- $thumb := partial "helpers/image-data.html" (dict "page" $block "src" $src "always" true) -}}
+  {{- $large := partial "helpers/image-data.html" (dict "page" $block "src" $src) -}}
+  {{- $full := partial "helpers/image-data.html" (dict "page" $block "src" $src "srcset" false) -}}
+  {{- $pics = $pics | append (dict
+        "thumb" $thumb "large" $large "full" $full.src
+        "alt" ($it.alt | default "") "caption" ($it.caption | default "")) -}}
+{{- end -}}
+
+{{- $labelOpen := i18n "galleryOpen" | default "Open image" -}}
+
+{{- with $pics }}
+<section class="{{ partialCached "helpers/style.html" "gallery.section" "gallery.section" }}" id="{{ $id }}">
+  {{- if $title }}
+  {{ printf "<%s class=\"%s\">" $heading (partialCached "helpers/style.html" "features.title" "features.title") | safeHTML }}{{ $title }}{{ printf "</%s>" $heading | safeHTML }}
+  {{- end }}
+  {{- with $block.Content }}
+  <div class="mb-3">{{ . }}</div>
+  {{- end }}
+
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-{{ $cols }} g-3 py-2">
+    {{- range $i, $p := . }}
+    <div class="col">
+      <figure class="figure w-100 mb-0">
+        {{- /* The image's alt text names the link; without one, a generic label does */}}
+        <a href="{{ $p.full }}" class="d-block" data-fd-slide="{{ $i }}"
+          {{- if not $p.alt }} aria-label="{{ $labelOpen }} {{ add $i 1 }}"{{ end }}>
+          {{- if $ratio }}
+          <div class="ratio ratio-{{ $ratio }}">
+          {{- end }}
+            <img src="{{ $p.thumb.src }}"
+              {{- with $p.thumb.srcset }} srcset="{{ . }}" sizes="{{ $sizes }}"{{ end }}
+              {{- with $p.thumb.width }} width="{{ . }}" height="{{ $p.thumb.height }}"{{ end }}
+              class="{{ partialCached "helpers/style.html" "gallery.thumb" "gallery.thumb" }}{{ if $ratio }} w-100 h-100 object-fit-cover{{ end }}"
+              alt="{{ $p.alt }}" loading="lazy">
+          {{- if $ratio }}
+          </div>
+          {{- end }}
+        </a>
+        {{- with $p.caption }}
+        <figcaption class="figure-caption mt-2">{{ . }}</figcaption>
+        {{- end }}
+      </figure>
+    </div>
+    {{- end }}
+  </div>
+
+  {{- /* Enlarged view: Bootstrap modal with carousel (bootstrap.bundle.min.js) */}}
+  <div class="modal fade" id="{{ $id }}-modal" tabindex="-1" aria-labelledby="{{ $id }}-label" aria-hidden="true" data-bs-theme="dark">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content bg-black text-white border-0">
+        <div class="modal-header border-0 py-2">
+          <h2 class="modal-title fs-6" id="{{ $id }}-label">{{ $title | default (i18n "gallery" | default "Gallery") }}</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{{ i18n "galleryClose" | default "Close" }}"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div id="{{ $id }}-carousel" class="carousel slide" data-bs-interval="false" data-bs-touch="true" data-bs-keyboard="false">
+            <div class="carousel-inner">
+              {{- range $i, $p := . }}
+              <figure class="carousel-item mb-0{{ if eq $i 0 }} active{{ end }}">
+                <img src="{{ $p.large.src }}"
+                  {{- with $p.large.srcset }} srcset="{{ . }}" sizes="(min-width: 1200px) 1140px, 100vw"{{ end }}
+                  {{- with $p.large.width }} width="{{ . }}" height="{{ $p.large.height }}"{{ end }}
+                  class="d-block w-100 h-auto object-fit-contain" style="max-height: 80vh" alt="{{ $p.alt }}" loading="lazy">
+                <figcaption class="text-center small px-3 py-2">
+                  {{- with $p.caption }}{{ . }} · {{ end }}{{ add $i 1 }}/{{ len $pics }}
+                </figcaption>
+              </figure>
+              {{- end }}
+            </div>
+            {{- if gt (len .) 1 }}
+            <button class="carousel-control-prev" type="button" data-bs-target="#{{ $id }}-carousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">{{ i18n "galleryPrevious" | default "Previous" }}</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#{{ $id }}-carousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">{{ i18n "galleryNext" | default "Next" }}</span>
+            </button>
+            {{- end }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Open the modal at the clicked image; without Bootstrap's JS the links still work.
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!window.bootstrap) return
+      const id = {{ $id }}
+      const modalEl = document.getElementById(id + '-modal')
+      const items = modalEl.querySelectorAll('.carousel-item')
+      let opener = null
+      document.querySelectorAll('#' + id + ' [data-fd-slide]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault()
+          opener = link
+          const index = Number(link.getAttribute('data-fd-slide'))
+          items.forEach((item, i) => item.classList.toggle('active', i === index))
+          bootstrap.Modal.getOrCreateInstance(modalEl).show()
+        })
+      })
+      // Give focus back to the thumbnail that opened the view
+      modalEl.addEventListener('hidden.bs.modal', () => { if (opener) opener.focus() })
+      // Arrow keys switch images anywhere in the open view (the carousel's own
+      // keyboard handling is off, it only works while the carousel has focus)
+      modalEl.addEventListener('keydown', (event) => {
+        const carousel = bootstrap.Carousel.getOrCreateInstance(modalEl.querySelector('.carousel'))
+        if (event.key === 'ArrowLeft') carousel.prev()
+        if (event.key === 'ArrowRight') carousel.next()
+      })
+    })
+  </script>
+</section>
+{{- end -}}

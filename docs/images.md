@@ -67,6 +67,7 @@ Where it applies:
 |---|---|
 | `hero-split`, `hero-centered`, Markdown images | `<img>` with `srcset`, `sizes`, `width`, `height` |
 | `features-cards` (CSS background), `featured-posts` | one converted image at the original size |
+| `gallery` | thumbnails and enlarged view with `srcset`, `sizes`, `width`, `height` |
 | `extended_rendering = true` | the processed image (resize, filters, …) is converted as the last step |
 
 The partial `helpers/image-data.html` returns `src`, `srcset`, `width` and
@@ -76,6 +77,10 @@ The partial `helpers/image-data.html` returns `src`, `srcset`, `width` and
 {{ $img := partial "helpers/image-data.html" (dict "page" $block "src" $src) }}
 <img src="{{ $img.src }}"{{ with $img.srcset }} srcset="{{ . }}" sizes="100vw"{{ end }} alt="">
 ```
+
+With `"always" true` the partial makes the `srcset` sizes even without
+`params.images.format`, in the image's own format (the original-size entry is
+then the original file). The `gallery` block uses this for its thumbnails.
 
 `helpers/image-url.html` accepts an optional `width` and then returns a single
 converted image of that width (for CSS backgrounds).

@@ -27,6 +27,9 @@
     - with "width": a single variant of that width (never upscaled), for
       places that cannot use srcset, such as CSS backgrounds
     - with "srcset" false: a single variant at the original size
+  With "always" true, the sizes above are also made without
+  params.images.format, in the image's own format; the original-size
+  variant is then the original file. Used for gallery thumbnails.
   params.images.quality sets the encoder quality (1-100, default: Hugo's).
   SVG, GIF, unreadable images and other files are returned unchanged. The original file of a
   converted image is not published.
@@ -35,6 +38,7 @@
 {{- $src := .src | default "" -}}
 {{- $want := int (.width | default 0) -}}
 {{- $single := or (gt $want 0) (eq .srcset false) -}}
+{{- $always := eq .always true -}}
 {{- $out := dict "src" "" "srcset" "" "width" 0 "height" 0 -}}
 
 {{- $cfg := site.Params.images | default dict -}}
@@ -56,13 +60,16 @@
     {{- end -}}
     {{- with $res -}}
       {{- /* Width 0: Hugo cannot read the image (e.g. wrong file extension) */ -}}
-      {{- if and $format (in $processable .MediaType.Type) (gt .Width 0) -}}
+      {{- if and (or $format $always) (in $processable .MediaType.Type) (gt .Width 0) -}}
         {{- $opts := $format -}}
-        {{- if gt $quality 0 -}}{{- $opts = printf "%s q%d" $opts $quality -}}{{- end -}}
+        {{- if gt $quality 0 -}}{{- $opts = trim (printf "%s q%d" $opts $quality) " " -}}{{- end -}}
         {{- $orig := .Width -}}
         {{- if $single -}}
           {{- $w := cond (and (gt $want 0) (lt $want $orig)) $want $orig -}}
-          {{- $img := .Process (printf "resize %dx %s" $w $opts) -}}
+          {{- $img := . -}}
+          {{- if or $format (lt $w $orig) -}}
+            {{- $img = .Process (trim (printf "resize %dx %s" $w $opts) " ") -}}
+          {{- end -}}
           {{- $out = merge $out (dict "src" $img.RelPermalink "width" $img.Width "height" $img.Height) -}}
         {{- else -}}
           {{- $set := slice -}}
@@ -71,7 +78,10 @@
           {{- range $widths -}}{{- $ws = $ws | append (int .) -}}{{- end -}}
           {{- range $w := ($ws | uniq | sort) -}}
             {{- if le $w $orig -}}
-              {{- $img := $res.Process (printf "resize %dx %s" $w $opts) -}}
+              {{- $img := $res -}}
+              {{- if or $format (lt $w $orig) -}}
+                {{- $img = $res.Process (trim (printf "resize %dx %s" $w $opts) " ") -}}
+              {{- end -}}
               {{- $set = $set | append (printf "%s %dw" $img.RelPermalink $img.Width) -}}
               {{- $largest = $img -}}
             {{- end -}}

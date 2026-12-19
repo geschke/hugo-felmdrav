@@ -6,7 +6,8 @@
 [Features Hanging Icons](features-hanging-icons.md) ·
 [Features Cards](features-cards.md) ·
 [Hero Full](hero-full.md) ·
-[CTA](cta.md)
+[CTA](cta.md) ·
+[Gallery](gallery.md)
 
 
 ## Block: `cta`
@@ -82,3 +83,4 @@ rounded: true
 --- 
 
 ← Previous: [Hero Full](hero-full.md)
+Next: [Gallery](gallery.md) →

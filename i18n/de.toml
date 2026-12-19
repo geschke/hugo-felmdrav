@@ -27,3 +27,18 @@ other = "Dunkel"
 
 [colorModeAuto]
 other = "Automatisch"
+
+[gallery]
+other = "Galerie"
+
+[galleryOpen]
+other = "Bild öffnen"
+
+[galleryClose]
+other = "Schließen"
+
+[galleryPrevious]
+other = "Vorheriges Bild"
+
+[galleryNext]
+other = "Nächstes Bild"

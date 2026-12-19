@@ -6,7 +6,8 @@
 [Features Hanging Icons](features-hanging-icons.md) ·
 [Features Cards](features-cards.md) ·
 [Hero Full](hero-full.md) ·
-[CTA](cta.md)
+[CTA](cta.md) ·
+[Gallery](gallery.md)
 
 
 
@@ -134,6 +135,9 @@ This design keeps responsibilities clean:
 
 * **[`cta`](cta.md)**
   Call-to-action band with title, text and buttons.
+
+* **[`gallery`](gallery.md)**
+  Image grid with captions; a click opens an enlarged view (modal with carousel).
 
 
 --- 

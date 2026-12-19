@@ -27,3 +27,18 @@ other = "Dark"
 
 [colorModeAuto]
 other = "Auto"
+
+[gallery]
+other = "Gallery"
+
+[galleryOpen]
+other = "Open image"
+
+[galleryClose]
+other = "Close"
+
+[galleryPrevious]
+other = "Previous image"
+
+[galleryNext]
+other = "Next image"

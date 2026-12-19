@@ -20,6 +20,8 @@ home:
     - type: features-cards
       content: blocks/features-cards-a
       columns: 3
+    - type: gallery
+      content: blocks/gallery-a
     - type: cta
       content: blocks/cta-a
 #- type: latest-posts
