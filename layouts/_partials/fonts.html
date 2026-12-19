@@ -1,0 +1,91 @@
+{{- /*
+  Fonts of params.fonts (included in the head, after the theme CSS).
+
+  1. Local fonts, one [[params.fonts.local]] entry per file:
+       family         font family name (required)
+       src            woff2 file in assets/ or static/ (required)
+       weight         e.g. 700, or a range for variable fonts ("100 900"); default 400
+       style          "normal" (default) or "italic"
+       unicode_range  optional unicode-range, for files with a subset of the glyphs
+       preload        true: <link rel="preload">, for the one file seen first
+     Writes @font-face rules with font-display: swap.
+  2. Font family and size of body, navbar and headline (header_title and
+     header_subtitle are handled in head.html). A Google Fonts link is only
+     written if the matching *_googlefont option is true.
+
+  Renders nothing if none of these options is set.
+*/ -}}
+{{- $fonts := site.Params.fonts | default dict -}}
+
+{{- $faces := slice -}}
+{{- range $f := $fonts.local -}}
+  {{- $src := $f.src | default "" -}}
+  {{- if or (not $f.family) (not $src) -}}
+    {{- warnf "params.fonts.local: entry without family or src ignored" -}}
+  {{- else if ne (path.Ext $src | lower) ".woff2" -}}
+    {{- warnf "params.fonts.local: %q ignored, only woff2 files are supported" $src -}}
+  {{- else -}}
+    {{- $url := $src | relURL -}}
+    {{- with resources.Get $src -}}{{- $url = .RelPermalink -}}{{- end -}}
+    {{- $faces = $faces | append (dict
+          "family" $f.family "url" $url
+          "weight" ($f.weight | default 400) "style" ($f.style | default "normal")
+          "range" ($f.unicode_range | default "") "preload" (eq $f.preload true)) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- range where $faces "preload" true }}
+  <link rel="preload" href="{{ .url }}" as="font" type="font/woff2" crossorigin>
+{{- end -}}
+
+{{- with $faces }}
+  <style>
+  {{- range . }}
+    @font-face {
+      font-family: "{{ .family | safeCSS }}";
+      src: url("{{ .url | safeURL }}") format("woff2");
+      font-weight: {{ .weight | safeCSS }};
+      font-style: {{ .style | safeCSS }};
+      font-display: swap;
+      {{- with .range }}
+      unicode-range: {{ . | safeCSS }};
+      {{- end }}
+    }
+  {{- end }}
+  </style>
+{{- end -}}
+
+{{- range $area := slice "body" "navbar" "headline" -}}
+  {{- $family := index $fonts $area -}}
+  {{- if and $family (index $fonts (printf "%s_googlefont" $area)) -}}
+    {{- $name := trim $family "\"" -}}
+    {{- with index $fonts (printf "%s_variant" $area) -}}{{- $name = printf "%s:%v" $name . -}}{{- end }}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?{{ querify "family" $name | safeURL }}">
+  {{- end -}}
+{{- end -}}
+
+{{- $base := int ($fonts.headline_base_size | default 0) -}}
+{{- if or $fonts.body $fonts.body_size $fonts.navbar $fonts.navbar_size $fonts.headline $base }}
+  <style>
+    {{- if or $fonts.body $fonts.body_size }}
+    body {
+      {{- with $fonts.body }} font-family: {{ . | safeCSS }};{{ end }}
+      {{- with $fonts.body_size }} font-size: {{ . | safeCSS }};{{ end }} }
+    {{- end }}
+    {{- if or $fonts.navbar $fonts.navbar_size }}
+    .navbar {
+      {{- with $fonts.navbar }} font-family: {{ . | safeCSS }};{{ end }}
+      {{- with $fonts.navbar_size }} font-size: {{ . | safeCSS }};{{ end }} }
+    {{- end }}
+    {{- with $fonts.headline }}
+    h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { font-family: {{ . | safeCSS }}; }
+    {{- /* Accordion buttons sit inside headings, but are controls */}}
+    .accordion-button { font-family: {{ $fonts.body | default "var(--bs-body-font-family)" | safeCSS }}; }
+    {{- end }}
+    {{- if gt $base 0 }}
+      {{- range $i, $factor := slice 2.5 2.0 1.75 1.5 1.25 1.0 }}
+    h{{ add $i 1 }} { font-size: {{ math.Round (mul $base $factor) }}px; }
+      {{- end }}
+    {{- end }}
+  </style>
+{{- end -}}

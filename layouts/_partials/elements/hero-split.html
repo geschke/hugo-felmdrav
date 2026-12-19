@@ -19,14 +19,14 @@
 {{- $position := $sec.position | default ($block.Params.position | default "end") -}}
 
 <section class="{{ partialCached "helpers/style.html" "hero-split.section" "hero-split.section" }}">
-  <div class="row align-items-center g-5 py-3">
+  <div class="row align-items-center {{ partialCached "helpers/style.html" "hero-split.row" "hero-split.row" }} py-3">
 
     <div class="col-lg-6">
       {{- if $title -}}
         {{- if eq $heading "h1" -}}
         <h1 class="display-5 fw-bold lh-1 mb-3">{{ $title }}</h1>
         {{- else -}}
-        {{- printf "<%s class=\"fw-bold mb-3\">" $heading | safeHTML }}{{ $title }}{{ printf "</%s>" $heading | safeHTML -}}
+        {{- printf "<%s class=\"%s\">" $heading (partialCached "helpers/style.html" "hero.title" "hero.title") | safeHTML }}{{ $title }}{{ printf "</%s>" $heading | safeHTML -}}
         {{- end -}}
       {{- end -}}
 
@@ -37,7 +37,7 @@
       {{- end -}}
 
       {{- if $lead -}}
-        <p class="lead">{{ $lead }}</p>
+        <p class="lead{{ with partialCached "helpers/style.html" "hero.lead" "hero.lead" }} {{ . }}{{ end }}">{{ $lead }}</p>
       {{- end -}}
 
       {{- with $block.Content -}}

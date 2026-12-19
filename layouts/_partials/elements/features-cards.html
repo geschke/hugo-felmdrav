@@ -63,10 +63,10 @@
           <a class="stretched-link" href="{{ $href }}" aria-label="{{ $itTitle }}"></a>
           {{- end -}}
 
-          <div class="d-flex flex-column h-100 p-5 pb-3 {{ $contentClasses }}">
+          <div class="d-flex flex-column h-100 {{ partialCached "helpers/style.html" "features-cards.body" "features-cards.body" }} {{ $contentClasses }}">
 
             {{- if $itTitle -}}
-            <h3 class="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold">{{ $itTitle }}</h3>
+            <h3 class="pt-5 mt-5 mb-4 {{ partialCached "helpers/style.html" "features-cards.title" "features-cards.title" }} lh-1 fw-bold">{{ $itTitle }}</h3>
             {{- end -}}
 
             {{- if $text -}}

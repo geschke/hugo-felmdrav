@@ -157,7 +157,9 @@
 
 
 
-    body{
+    {{ if eq $navbarStyle "modern" }}/* Jumps to anchors stop below the sticky navbar */
+    html{ scroll-padding-top: 7rem; }
+    {{ end }}body{
       {{- if eq $navbarStyle "fixed-top" -}}
         {{- $paddingTop := 60 -}}
         {{- if site.Params.navbar.adjust_header -}}
@@ -264,7 +266,7 @@
     {{- if site.Params.fonts.header_subtitle -}}
       .hero-subtitle{ font-family: {{ safeCSS site.Params.fonts.header_subtitle }}; }
     {{- end -}}
-  </style>
+  </style>{{ partial "fonts.html" . }}
 
   {{/* Alternate language versions of this page (multilingual sites only) */}}
   {{- if .IsTranslated -}}

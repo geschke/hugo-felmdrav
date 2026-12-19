@@ -38,6 +38,9 @@ All **future changes specific to Felmdrav** will continue to be documented in th
 - Style key `single.header` in `helpers/style.html`: space below the title of single pages; `classic` keeps `mb-3`, `modern` uses `mb-4`.
 - Bootswatch variant `boot26` (`params.theme.bootstrap_theme = "boot26"`): neutral base with an indigo accent, rounder corners, softer shadows, larger type, system fonts only (no web fonts). Selectable in the theme switcher of the exampleSite.
 - exampleSite: Bootswatch variant `versa` is now selectable in the theme switcher.
+- Navbar style `modern` (`params.navbar.style = "modern"`, partial `header_modern.html`): sticky, translucent bar with centered menu that follows color mode and Bootswatch variant; optional floating pill (`params.navbar.float`) and call-to-action button (`params.navbar.cta` with `text`, `url` or `ref`, `style`, `pill`; also per language). Default stays `fixed-top`.
+- Local fonts: `[[params.fonts.local]]` entries (`family`, `src`, `weight`, `style`, `unicode_range`, `preload`) write `@font-face` rules for `woff2` files in `static/` or `assets/` (partial `fonts.html`).
+- Style `modern`: tighter line height for block titles, light lead text, more space in `hero-split` and `cta`, smaller titles and padding in `features-cards` so that long words fit, and no horizontal overflow of `hero-split` on small screens.
 - `helpers/image-data.html`: optional parameter `always` (default `false`, other call sites unchanged) to make `srcset` sizes without `params.images.format`, in the image's own format.
 - Partial `helpers/buttons.html`: button row for blocks (same button fields as `hero-split`), used by `hero-full` and `cta`.
 - Option `params.theme.style`: `"classic"` (default, unchanged look) or `"modern"` (rounder corners, soft shadows, more space between blocks, navbar with a light shadow, footer with a top border, linked cards lift on hover unless reduced motion is preferred). Built from Bootstrap utility classes only; Bootstrap's CSS variables are not changed, so radius and shadow sizes, buttons and form controls stay those of the Bootstrap/Bootswatch theme. The theme sets `data-fd-style` on `<html>`. Block, navbar and footer templates get their spacing, rounding and shadow classes from the new partial `helpers/style.html`; for `classic` it returns exactly the previous classes.
@@ -46,6 +49,10 @@ All **future changes specific to Felmdrav** will continue to be documented in th
 - Docs: which fixed colors stay the same in dark mode, and how the Bootswatch variants look in dark mode.
 - Block fields `rounded` (`false`/`0`, `1`-`5`, `true`, `pill`, `circle`) and `shadow` (`false`, `sm`, `true`, `lg`) for `hero-split`, `hero-centered`, `hero-full`, `cta`, `features-cards`, `featured-posts`, `gallery`, `features-icons` and `features-hanging-icons`: replace the style's `rounded-*`/`shadow-*` classes of the block's image, card, band or icon. Settable in the block's front matter, per section or as `block` shortcode parameters. New partial `helpers/decor.html`. Without them, output is unchanged. `cta`'s existing `rounded: true/false` keeps working.
 - Option `params.theme.css_vars`: map of CSS variables written into the `<head>` (only if set), e.g. `"--bs-border-radius" = "1rem"`.
+
+### Fixed
+
+- The documented font options `body`, `navbar` and `headline` in `params.fonts` (with `*_size`, `headline_base_size`, `*_googlefont`, `*_variant`) had no effect since the move to Bootstrap 5. They work again. Sites that still have old values there will see them applied. The exampleSite no longer sets `headline`, so it looks as before.
 
 ## 0.3.0 - 2026-12-19
 

@@ -79,7 +79,7 @@
         {{ printf "<%s class=\"display-5 fw-bold lh-1 mb-3\">" $heading | safeHTML }}{{ $title }}{{ printf "</%s>" $heading | safeHTML }}
         {{- end }}
         {{- with $lead }}
-        <p class="lead mb-4">{{ . }}</p>
+        <p class="lead mb-4{{ with partialCached "helpers/style.html" "hero.lead" "hero.lead" }} {{ . }}{{ end }}">{{ . }}</p>
         {{- end }}
         {{- with $block.Content }}
         <div class="hero-body mb-4">{{ . }}</div>

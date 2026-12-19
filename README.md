@@ -31,11 +31,12 @@ Most layout behavior is controlled through clear configuration options, avoiding
 * Support for **one-, two- and three-column layouts**
 * Integration of **Bootstrap Icons** (no Font Awesome dependency)
 * Multiple built-in visual styles, including selected **Bootswatch** themes
+* Optional modern navbar: sticky, translucent, as bar or floating pill, with call-to-action button
 * Optional light/dark/auto color mode (Bootstrap `data-bs-theme`) with a navbar toggle
 * Two styles: `classic` (default) and `modern` (rounder, shadows, more spacing), built from Bootstrap utility classes only; rounding and shadow adjustable per block (`rounded`, `shadow`), Bootstrap variables via `params.theme.css_vars`
 * Reusable **content blocks** (e.g. hero sections, feature/icon blocks)
 * Context-aware **content listing system** with recursive sections, sorting, and aggregation via front matter
-* Customizable typography settings, including **Google Fonts** support
+* Customizable typography settings, including local font files and **Google Fonts** support
 * Flexible footer and optional subfooter areas
 * Optional analytics integration (Google Analytics, Matomo)
 * Support for custom CSS and JavaScript via placeholder partials

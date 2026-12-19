@@ -38,7 +38,7 @@
 
 <section class="{{ partialCached "helpers/style.html" "cta.section" "cta.section" }} {{ $bg }} {{ partial "helpers/decor.html" (dict "key" "cta.band" "block" $block "section" $sec) }}{{ if eq $align "center" }} text-center{{ end }}">
   {{- if $title }}
-  {{ printf "<%s class=\"fw-bold mb-3\">" $heading | safeHTML }}{{ $title }}{{ printf "</%s>" $heading | safeHTML }}
+  {{ printf "<%s class=\"%s\">" $heading (partialCached "helpers/style.html" "hero.title" "hero.title") | safeHTML }}{{ $title }}{{ printf "</%s>" $heading | safeHTML }}
   {{- end }}
   {{- with $text }}
   <div class="{{ if eq $align "center" }}col-lg-8 mx-auto {{ end }}mb-4">{{ . }}</div>

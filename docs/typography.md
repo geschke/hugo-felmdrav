@@ -24,7 +24,7 @@ Fonts can be defined independently for the following areas:
 * body text
 * headlines (h1–h6)
 
-Both system fonts and Google Fonts are supported.
+System fonts, [local font files](#local-fonts) and Google Fonts are supported.
 
 ### Header Title
 
@@ -97,6 +97,42 @@ Both system fonts and Google Fonts are supported.
   The actual sizes are derived using the same scaling factors as the CSS
   framework.
   Set this value to `0` to use the theme default.
+
+### Local Fonts
+
+Font files can be delivered by the site itself, without requests to Google or
+any other server. Put the `woff2` files into `static/` or `assets/`, add one
+`[[params.fonts.local]]` entry per file and use the family name in the options
+above:
+
+```toml
+[params.fonts]
+headline = '"Cinzel Decorative", serif'
+headline_googlefont = false
+
+[[params.fonts.local]]
+family = "Cinzel Decorative"
+src = "fonts/cinzel-decorative/cinzel-decorative-latin-700-normal.woff2"
+weight = 700
+preload = true
+```
+
+* `family`, `src`
+  Family name and path of the file below `static/` or `assets/`. Required.
+* `weight`
+  Font weight, or a range for variable fonts (`"100 900"`). Default `400`.
+* `style`
+  `normal` (default) or `italic`.
+* `unicode_range`
+  For files that contain only some of the characters (e.g. separate files for
+  Latin and extended Latin). The browser then loads only the files it needs.
+* `preload`
+  `true` loads the file early. Use it only for the one file that is visible
+  first. Default `false`.
+
+Until a font is loaded, the browser shows the next font of the list
+(`font-display: swap`). Only `woff2` is supported; other files are ignored with
+a build warning. Keep the font's license file next to the font files.
 
 --- 
 

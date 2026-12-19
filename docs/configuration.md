@@ -76,8 +76,10 @@ Felmdrav provides a configurable navigation bar based on Bootstrap utilities.
 Navigation settings are defined under `[params.navbar]`.
 
 - `style`  
-  Navigation bar style. Supported values are `fixed-top` and `header`.  
-  The theme default is `fixed-top`.
+  Navigation bar style. Supported values are `fixed-top`, `header` and
+  `modern` (see [Modern navbar](#modern-navbar)).  
+  The theme default is `fixed-top`. A page can override it in its front matter
+  (`navbar.style`).
 
 - `color_scheme`  
   Bootstrap navbar color scheme: `navbar-light` or `navbar-dark`.
@@ -121,6 +123,32 @@ Navigation settings are defined under `[params.navbar]`.
   Labels come from the theme's i18n files (en, de; other languages fall back
   to English). Default: `false`. Works together with `params.theme.color_mode`
   (see [Color Mode](#color-mode)); without it, the toggle starts in `light`.
+
+#### Modern navbar
+
+`style = "modern"` shows a sticky, translucent bar: brand on the left, menu in
+the middle, color mode toggle, language switcher and an optional button on the
+right. On small screens everything moves into the fold-out menu.
+
+```toml
+[params.navbar]
+style = "modern"
+float = false                 # true: floating pill with border and shadow
+
+[params.navbar.cta]           # optional button; no entry, no button
+text = "Download"
+ref = "/download"             # page of the current language, or: url = "https://…"
+style = "btn-primary"         # default
+pill = true                   # default; false: the theme's normal button corners
+```
+
+On multilingual sites, set the button per language in
+`[languages.<lang>.params.navbar.cta]`.
+
+The bar uses the page background (`bg-body`), so it follows the color mode and
+the Bootswatch variant. `color_scheme`, `bg_scheme`, `background_color`,
+`text_alignment` and `adjust_header` have no effect in this style. `brand_image`
+works as in `fixed-top`.
 
 Multilingual sites also get `<link rel="alternate" hreflang="…">` tags in the
 `<head>` for all translations of the current page.

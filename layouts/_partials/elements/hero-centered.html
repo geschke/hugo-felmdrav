@@ -24,11 +24,11 @@
     <div class="col-lg-8 col-md-10 mx-auto">
 
       {{- if $title -}}
-        <h1 class="display-5 fw-bold mb-3">{{ $title }}</h1>
+        <h1 class="display-5 {{ partialCached "helpers/style.html" "hero.title" "hero.title" }}">{{ $title }}</h1>
       {{- end -}}
 
       {{- if $lead -}}
-        <p class="lead text-body-secondary mb-4">{{ $lead }}</p>
+        <p class="lead text-body-secondary mb-4{{ with partialCached "helpers/style.html" "hero.lead" "hero.lead" }} {{ . }}{{ end }}">{{ $lead }}</p>
       {{- end -}}
 
       {{- if gt (len $buttons) 0 -}}
