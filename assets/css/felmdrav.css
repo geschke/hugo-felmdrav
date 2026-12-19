@@ -244,3 +244,18 @@
   --bs-navbar-brand-hover-color: var(--fd-navbar-text);
   --bs-navbar-toggler-border-color: color-mix(in srgb, var(--fd-navbar-text) 25%, transparent);
 }
+
+
+/* Some Bootswatch variants (darkly, cyborg, slate, solar, superhero, vapor,
+   quartz) are dark even in light mode, but keep Bootstrap's light gray for
+   --bs-secondary-bg and --bs-tertiary-bg: light text on light areas. There, and
+   only there, areas with .fd-surface get a shade of the page background. The
+   alpha is 1 on dark pages and 0 on light ones, which keeps the normal color.
+   Not used for areas with a background set in the configuration. */
+html:not([data-bs-theme="dark"]) .fd-surface{
+  --fd-surface-bg: color-mix(in srgb, var(--bs-body-color) var(--fd-surface-mix, 10%), var(--bs-body-bg));
+  --fd-surface-layer: oklab(from var(--fd-surface-bg) l a b / clamp(0, (0.65 - l) * 1000, 1));
+  background-image: linear-gradient(var(--fd-surface-layer), var(--fd-surface-layer));
+}
+
+.subfooter-container{ --fd-surface-mix: 4%; }

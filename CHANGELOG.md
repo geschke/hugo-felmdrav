@@ -55,6 +55,7 @@ All **future changes specific to Felmdrav** will continue to be documented in th
 ### Fixed
 
 - The documented font options `body`, `navbar` and `headline` in `params.fonts` (with `*_size`, `headline_base_size`, `*_googlefont`, `*_variant`) had no effect since the move to Bootstrap 5. They work again. Sites that still have old values there will see them applied. The exampleSite no longer sets `headline`, so it looks as before.
+- Dark Bootswatch variants (darkly, cyborg, slate, solar, superhero, vapor, quartz) in light mode: post titles in lists and the numbers of the `stats` block were black on dark; they now use the heading and text color of the variant. Footer, subfooter, sidebars and `stats` items (style `modern`) had light text on light gray; they now get a shade of the page background (class `fd-surface`). Backgrounds set in the configuration and all other variants are unchanged.
 
 ## 0.3.0 - 2026-12-19
 

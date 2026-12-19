@@ -7,7 +7,7 @@
     {{- $fgColor := site.Params.theme.footer.font_color -}}
     {{- $lnColor := site.Params.theme.footer.link_color -}}
 
-    <div class="footer-container{{ if and (not $bgColor) $bgClass }} {{ $bgClass }}{{ end }}{{ with partialCached "helpers/style.html" "footer" "footer" }} {{ . }}{{ end }}"
+    <div class="footer-container{{ if $bgColor }}{{ else if $bgClass }} {{ $bgClass }}{{ else }} fd-surface{{ end }}{{ with partialCached "helpers/style.html" "footer" "footer" }} {{ . }}{{ end }}"
          {{- if or $bgColor $fgColor $lnColor -}}
          style="
            {{- if $bgColor -}}--felmdrav-footer-bg: {{ $bgColor }};{{- end -}}
