@@ -87,7 +87,7 @@
 
       {{ if .Site.Menus.main }}
       <nav id="navbarMain"
-        class="navbar navbar-expand-sm mb-3 {{ .Site.Params.navbar.color_scheme }} {{ .Site.Params.navbar.bg_scheme }}"
+        class="navbar navbar-expand-sm mb-3 {{ .Site.Params.navbar.color_scheme }} {{ .Site.Params.navbar.bg_scheme }}{{ with partialCached "helpers/style.html" "navbar" "navbar" }} {{ . }}{{ end }}"
         {{ if .Site.Params.navbar.background_color
         }}style="background-color: {{ .Site.Params.navbar.background_color }};" {{ end }}>
         <div class="container-fluid">

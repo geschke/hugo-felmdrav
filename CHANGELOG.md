@@ -26,6 +26,10 @@ All **future changes specific to Felmdrav** will continue to be documented in th
 
 ## Unreleased
 
+### Added
+
+- Option `params.theme.style`: `"classic"` (default, unchanged look) or `"modern"` (rounder corners, soft shadows, more space between blocks, navbar with a light shadow, footer with a top border, linked cards lift on hover unless reduced motion is preferred). Built from Bootstrap utility classes and Bootstrap's own CSS variables under `html[data-fd-style="modern"]`; the theme sets `data-fd-style` on `<html>`. Block, navbar and footer templates get their spacing, rounding and shadow classes from the new partial `helpers/style.html`; for `classic` it returns exactly the previous classes.
+- Option `params.theme.css_vars`: map of CSS variables written into the `<head>` (only if set), e.g. `"--bs-border-radius" = "1rem"`.
 
 ## 0.3.0 - 2026-12-19
 

@@ -272,5 +272,21 @@
     {{- end }}
   {{- end }}
 
+  {{- /* Optional CSS variables (params.theme.css_vars), only if set; after the
+       theme CSS, so they also win over the "modern" style values */}}
+  {{- with site.Params.theme.css_vars }}
+  <style>
+    :root, html[data-fd-style] {
+      {{- range $name, $value := . }}
+        {{- if strings.HasPrefix $name "--" }}
+      {{ $name | safeCSS }}: {{ $value | safeCSS }};
+        {{- else }}
+          {{- warnf "params.theme.css_vars: %q is not a CSS variable (must start with --), ignored" $name }}
+        {{- end }}
+      {{- end }}
+    }
+  </style>
+  {{- end }}
+
   {{- partial "head_includes.html" . -}}
 </head>

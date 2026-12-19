@@ -79,6 +79,9 @@ DefaultContentLanguage = "en" # current values: "en" or "de"
     # kdo_flatly, kdo2, kunsch, lumen, lux, malibu, materia, minim, minty, pulse, sandstone, 
     # signa, simplex, sketchy, slate_accessibility_ready, slate, solar, sonic, spacelab, united, yeti
 
+    style = 'classic' # 'classic' (default) or 'modern': rounder corners, soft shadows, more spacing
+    # [params.theme.css_vars] # optional CSS variables in the <head>, e.g. "--bs-border-radius" = "1rem"
+
     background_color = '' # If color is set, it will be used for background. Set empty for default.
     background_image = '' # Set background image, use file name with path in static folder, e.g. 'img/background.jpg'
     background_image_repeat = '' # Set background image repeat option, see https://developer.mozilla.org/de/docs/Web/CSS/background-repeat

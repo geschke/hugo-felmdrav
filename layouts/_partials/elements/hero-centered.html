@@ -19,7 +19,7 @@
   {{- $alt = $img.alt | default "" -}}
 {{- end -}}
 
-<section class="mb-5 py-3 text-center">
+<section class="{{ partialCached "helpers/style.html" "hero-centered.section" "hero-centered.section" }}">
   <div class="row py-lg-3">
     <div class="col-lg-8 col-md-10 mx-auto">
 
@@ -67,7 +67,7 @@
               sizes="(min-width: 1400px) 880px, (min-width: 992px) 67vw, (min-width: 768px) 83vw, 100vw"
               {{- end }}
               {{- with $data.width }} width="{{ . }}" height="{{ $data.height }}"{{ end }}
-              class="img-fluid rounded-3 border"
+              class="{{ partialCached "helpers/style.html" "hero-centered.image" "hero-centered.image" }}"
               alt="{{ $alt }}"
               loading="lazy">
           {{- "" -}}

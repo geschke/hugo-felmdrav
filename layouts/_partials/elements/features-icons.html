@@ -14,11 +14,11 @@
 
 {{- $showTitle := $sec.show_title | default true -}}
 
-<section class="mb-1 py-3">
+<section class="{{ partialCached "helpers/style.html" "features.section" "features.section" }}">
   <div class="container-fluid px-0">
 
     {{- if and $showTitle $title -}}
-    <h2 class="pb-2 border-bottom">{{ $title }}</h2>
+    <h2 class="{{ partialCached "helpers/style.html" "features.title" "features.title" }}">{{ $title }}</h2>
     {{- end -}}
 
     <div class="row g-4 py-5 row-cols-1 row-cols-lg-{{ $cols }}">
@@ -32,7 +32,7 @@
       <div class="col d-flex flex-column gap-2">
         {{- if $icon -}}
         <div
-          class="feature-icon d-inline-flex align-items-center justify-content-center fs-3 text-body-emphasis bg-body-secondary rounded-3 align-self-start">
+          class="feature-icon d-inline-flex align-items-center justify-content-center fs-3 text-body-emphasis bg-body-secondary {{ partialCached "helpers/style.html" "features-icons.icon" "features-icons.icon" }} align-self-start">
           <i class="{{ $icon }} fs-1" aria-hidden="true"></i>
         </div>
         {{- end -}}

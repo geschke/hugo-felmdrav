@@ -7,7 +7,7 @@
     {{- $fgColor := site.Params.theme.footer.font_color -}}
     {{- $lnColor := site.Params.theme.footer.link_color -}}
 
-    <div class="footer-container{{ if and (not $bgColor) $bgClass }} {{ $bgClass }}{{ end }}"
+    <div class="footer-container{{ if and (not $bgColor) $bgClass }} {{ $bgClass }}{{ end }}{{ with partialCached "helpers/style.html" "footer" "footer" }} {{ . }}{{ end }}"
          {{- if or $bgColor $fgColor $lnColor -}}
          style="
            {{- if $bgColor -}}--felmdrav-footer-bg: {{ $bgColor }};{{- end -}}
@@ -15,7 +15,7 @@
            {{- if $lnColor -}}--felmdrav-footer-link: {{ $lnColor }};{{- end -}}
          "
          {{- end -}}>
-      <div class="container pt-3 pb-2">
+      <div class="{{ partialCached "helpers/style.html" "footer.container" "footer.container" }}">
         <footer>
           <div class="row">
             {{- range sort (sort $footerItems.Resources "Name") "Weight" -}}

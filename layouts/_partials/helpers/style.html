@@ -1,0 +1,46 @@
+{{- /*
+  Bootstrap utility classes for a theme element, depending on the style
+  (params.theme.style: "classic" default, or "modern").
+
+  Usage: class="{{ partialCached "helpers/style.html" "hero-split.section" "hero-split.section" }}"
+
+  "classic" returns exactly the classes the templates used before styles
+  existed, so classic pages look unchanged. "modern" adds Bootstrap
+  utilities (rounder corners, soft shadows, more spacing); the matching CSS
+  variable overrides live under html[data-fd-style="modern"] in felmdrav.css.
+  An unknown style falls back to "classic"; an unknown key returns "".
+  Called with "name" instead of a key, it returns the active style name.
+*/ -}}
+{{- $style := site.Params.theme.style | default "classic" | lower -}}
+{{- if not (in (slice "classic" "modern") $style) -}}{{- $style = "classic" -}}{{- end -}}
+
+{{- $classes := dict
+  "navbar"                    (dict "classic" ""                                "modern" "shadow-sm")
+  "footer"                    (dict "classic" ""                                "modern" "mt-5 border-top")
+  "footer.container"          (dict "classic" "container pt-3 pb-2"             "modern" "container pt-5 pb-4")
+  "subfooter.container"       (dict "classic" "container py-3"                  "modern" "container py-4")
+
+  "hero-split.section"        (dict "classic" "mb-5"                            "modern" "mb-5 py-lg-4")
+  "hero-split.image"          (dict "classic" "d-block mx-lg-auto img-fluid"    "modern" "d-block mx-lg-auto img-fluid rounded-4 shadow")
+
+  "hero-centered.section"     (dict "classic" "mb-5 py-3 text-center"           "modern" "mb-5 py-5 text-center")
+  "hero-centered.image"       (dict "classic" "img-fluid rounded-3 border"      "modern" "img-fluid rounded-4 shadow")
+
+  "features.section"          (dict "classic" "mb-1 py-3"                       "modern" "mb-3 py-4")
+  "features.title"            (dict "classic" "pb-2 border-bottom"              "modern" "pb-2 border-bottom border-secondary-subtle")
+  "features-icons.icon"       (dict "classic" "rounded-3"                       "modern" "rounded-4")
+  "features-hanging-icons.icon" (dict "classic" "rounded-3"                     "modern" "rounded-4")
+
+  "features-cards.section"    (dict "classic" "mb-1 pt-3"                       "modern" "mb-3 pt-4")
+  "features-cards.card"       (dict "classic" "h-100 overflow-hidden rounded-4 shadow-lg" "modern" "h-100 overflow-hidden rounded-4 shadow border-0")
+
+  "featured-posts.section"    (dict "classic" "mb-1 pt-2"                       "modern" "mb-3 pt-4")
+  "featured-posts.item"       (dict "classic" "border rounded overflow-hidden shadow-sm position-relative" "modern" "border-0 rounded-4 overflow-hidden shadow-sm position-relative")
+-}}
+
+{{- $out := $style -}}
+{{- if ne . "name" -}}
+  {{- $entry := index $classes . | default dict -}}
+  {{- $out = index $entry $style | default "" -}}
+{{- end -}}
+{{- return $out -}}

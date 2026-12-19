@@ -184,7 +184,7 @@
   {{- /* Date formatting: prefer site-wide settings. */ -}}
   {{- $dateFmt := $root.Site.Params.date_format | default ($root.Site.Params.dateFormat | default ":date_medium") -}}
 
-  <section class="mb-1 pt-2">
+  <section class="{{ partialCached "helpers/style.html" "featured-posts.section" "featured-posts.section" }}">
     <div class="container-fluid px-0">
 
       {{- if and $showTitle $title -}}
@@ -230,7 +230,7 @@
           {{- end -}}
 
           <div class="col">
-            <div class="border rounded overflow-hidden shadow-sm position-relative">
+            <div class="{{ partialCached "helpers/style.html" "featured-posts.item" "featured-posts.item" }}">
 
               {{- /* Mobile / tablet: text only (no image), like Bootstrap example. */ -}}
               <div class="d-lg-none p-4 d-flex flex-column position-static">
