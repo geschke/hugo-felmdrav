@@ -12,6 +12,10 @@
 
   Context: the page, or a dict { page, float } to set float per call.
 
+  Text colors come from .navbar-modern in felmdrav.css and fit the page
+  background in every Bootswatch variant. The toggler uses an icon font
+  symbol, because Bootstrap's icon has a fixed color.
+
   Inline styles: Bootstrap has no utility for backdrop-filter. The floating
   bar also gets a fixed radius instead of rounded-pill: it looks like a pill
   while the bar is one line high and keeps its shape with the menu open.
@@ -33,11 +37,11 @@
   {{- if $float }}
   <div class="container">
   {{- end }}
-  <nav class="navbar navbar-expand-lg {{ if $float }}py-2 px-lg-3 border shadow bg-body bg-opacity-75{{ else }}py-3{{ end }}"{{ if $float }} style="{{ printf "border-radius: 2.5rem; %s" $blur | safeCSS }}"{{ end }}>
+  <nav class="navbar navbar-modern navbar-expand-lg {{ if $float }}py-2 px-lg-3 border shadow bg-body bg-opacity-75{{ else }}py-3{{ end }}"{{ if $float }} style="{{ printf "border-radius: 2.5rem; %s" $blur | safeCSS }}"{{ end }}>
     <div class="container">
       <a class="navbar-brand fw-semibold" href="{{ site.Home.RelPermalink }}">{{ with $nav.brand_image }}<img src="{{ . | relURL }}" width="30" height="30" class="d-inline-block align-top me-2" alt="">{{ end }}{{ site.Title }}</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
+        <i class="bi bi-list d-block fs-3 lh-1" aria-hidden="true"></i>
       </button>
 
       <div class="collapse navbar-collapse" id="navbarMain">

@@ -146,7 +146,8 @@ On multilingual sites, set the button per language in
 `[languages.<lang>.params.navbar.cta]`.
 
 The bar uses the page background (`bg-body`), so it follows the color mode and
-the Bootswatch variant. `color_scheme`, `bg_scheme`, `background_color`,
+the Bootswatch variant. The text color is derived from that background instead
+of the variant's navbar colors, so the links stay readable in every variant. `color_scheme`, `bg_scheme`, `background_color`,
 `text_alignment` and `adjust_header` have no effect in this style. `brand_image`
 works as in `fixed-top`.
 
