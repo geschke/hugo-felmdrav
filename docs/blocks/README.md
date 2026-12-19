@@ -196,6 +196,23 @@ home:
 All blocks are rendered by the partial `helpers/render-block.html`.
 
 
+## Fade-in on scroll
+
+With `params.theme.reveal = true`, any block can appear when it is scrolled
+into view: `reveal: fade` or `reveal: fade-up` (moves up slightly), in the
+block's front matter, per section or as a shortcode parameter.
+
+```yaml
+    - type: stats
+      content: blocks/stats-a
+      reveal: fade-up
+```
+
+The effect runs once and is short. Blocks visible when the page opens are not
+animated. Without JavaScript, with reduced motion and when printing, all blocks
+are visible right away. Use it sparingly.
+
+
 ## Blocks Reference
 
 * **[`featured-posts`](featured-posts.md)**

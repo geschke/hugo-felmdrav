@@ -1,0 +1,36 @@
+{{- /*
+  Fade-in on scroll (params.theme.reveal = true) for blocks with the field
+  "reveal" (helpers/render-block.html sets data-fd-reveal). Only this script
+  hides anything, and only blocks below the visible area: without JavaScript,
+  with reduced motion and when printing everything is visible.
+*/ -}}
+<script>
+(() => {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const waiting = new Map();
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (entry.isIntersecting) show(entry.target);
+  }), { rootMargin: '0px 0px -10% 0px' });
+  const show = el => {
+    observer.unobserve(el);
+    waiting.get(el)?.play();
+    waiting.delete(el);
+  };
+  document.querySelectorAll('[data-fd-reveal]').forEach(el => {
+    // The child moves, so the observed position does not change
+    const box = el.firstElementChild;
+    if (!box || el.getBoundingClientRect().top < innerHeight) return;
+    const from = { opacity: 0 };
+    if (el.dataset.fdReveal === 'fade-up') from.transform = 'translateY(1.5rem)';
+    const animation = box.animate([from, {}], { duration: 400, easing: 'ease-out', fill: 'backwards' });
+    animation.pause();
+    waiting.set(el, animation);
+    observer.observe(el);
+  });
+  addEventListener('beforeprint', () => [...waiting.keys()].forEach(el => {
+    waiting.get(el).cancel();
+    waiting.delete(el);
+    observer.unobserve(el);
+  }));
+})();
+</script>

@@ -228,6 +228,9 @@
   }
 }
 
+/* Even line breaks in titles and leads, no single word in the last line */
+html[data-fd-style="modern"] :is(h1, h2, h3, .lead) { text-wrap: balance; }
+
 
 /* Navbar style "modern": the bar has the page background (bg-body), but many
    Bootswatch variants define navbar colors for a colored bar, which are

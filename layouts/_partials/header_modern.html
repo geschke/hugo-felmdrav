@@ -28,6 +28,11 @@
   {{- $float = .float -}}
 {{- end -}}
 {{- $blur := "backdrop-filter: blur(.5rem); -webkit-backdrop-filter: blur(.5rem)" -}}
+{{- /* Keeps the bar in place during page transitions; set on the element with
+     the blur, which would otherwise lose its background */ -}}
+{{- if eq site.Params.theme.view_transitions true -}}
+  {{- $blur = printf "%s; view-transition-name: site-header" $blur -}}
+{{- end -}}
 
 {{- $cta := $nav.cta | default dict -}}
 {{- $ctaHref := $cta.url | default "" -}}

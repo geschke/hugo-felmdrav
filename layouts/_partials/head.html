@@ -291,5 +291,14 @@
   </style>
   {{- end }}
 
+  {{- /* Cross-fade between pages (params.theme.view_transitions), CSS only */}}
+  {{- if eq site.Params.theme.view_transitions true }}
+  <style>@media (prefers-reduced-motion: no-preference){ @view-transition{ navigation: auto; } }</style>
+    {{- if eq $navbarStyle "modern" }}
+  {{- /* Wait for the navbar before the first paint, so it takes part in the transition */}}
+  <link rel="expect" href="#navbarMain" blocking="render">
+    {{- end }}
+  {{- end }}
+
   {{- partial "head_includes.html" . -}}
 </head>

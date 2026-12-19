@@ -8,6 +8,8 @@
   bg_gradient  true: Bootstrap's bg-gradient on the band
   bleed        true: hero-full and cta fill the whole width themselves,
                without rounding and shadow
+  reveal       fade or fade-up: the block appears when it is scrolled into
+               view; needs params.theme.reveal = true (reveal.html)
 
   Usage: {{ partial "helpers/render-block.html" (dict "type" $type "payload" $payload) }}
   payload: root (page), section (dict), block (page, optional)
@@ -26,7 +28,7 @@
 {{- $sec := $payload.section | default dict -}}
 {{- $block := $payload.block -}}
 
-{{- $opts := dict "bg" "" "bg_gradient" "" "bleed" "" -}}
+{{- $opts := dict "bg" "" "bg_gradient" "" "bleed" "" "reveal" "" -}}
 {{- range $name, $_ := $opts -}}
   {{- if isset $sec $name -}}
     {{- $opts = merge $opts (dict $name (lower (printf "%v" (index $sec $name)))) -}}
@@ -69,6 +71,19 @@
 {{- end -}}
 
 {{- $html := partial (printf "elements/%s.html" $type) $payload -}}
+{{- /* Fade-in on scroll */ -}}
+{{- $reveal := "" -}}
+{{- if and (eq site.Params.theme.reveal true) $opts.reveal (not (in (slice "false" "none") $opts.reveal)) -}}
+  {{- if in (slice "fade" "fade-up") $opts.reveal -}}
+    {{- $reveal = $opts.reveal -}}
+  {{- else -}}
+    {{- $where := $type -}}{{- with $block -}}{{- $where = .Path -}}{{- end -}}
+    {{- warnf "%s: reveal %q is not valid (fade, fade-up); ignored" $where $opts.reveal -}}
+  {{- end -}}
+{{- end -}}
+{{- with $reveal }}
+<div data-fd-reveal="{{ . }}">
+{{- end -}}
 {{- if or $class $edge -}}
   {{- /* The band has its own spacing: drop the outer margins of the block */ -}}
   {{- $html = replaceRE `^(\s*<section class="[^"]*?)\s+m[tby]-\d\b` "$1" $html -}}
@@ -90,4 +105,7 @@
   {{- end -}}
 {{- else -}}
   {{- $html -}}
+{{- end -}}
+{{- if $reveal }}
+</div>
 {{- end -}}

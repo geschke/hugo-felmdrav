@@ -86,6 +86,8 @@ DefaultContentLanguage = "en" # current values: "en" or "de"
 
     style = 'classic' # 'classic' (default) or 'modern': rounder corners, soft shadows, more spacing
     # color_mode = 'auto' # 'light', 'dark' or 'auto' (follows the system); not set: unchanged (light)
+    # view_transitions = true # pages cross-fade when a link is followed (Chrome, Edge, Safari)
+    # reveal = true # blocks with "reveal: fade" or "fade-up" appear when scrolled into view
     # [params.theme.css_vars] # optional CSS variables in the <head>, e.g. "--bs-border-radius" = "1rem"
 
     background_color = '' # If color is set, it will be used for background. Set empty for default.

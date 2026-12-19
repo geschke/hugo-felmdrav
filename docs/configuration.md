@@ -313,6 +313,21 @@ a page with blocks, `btn-primary` and `btn-outline-secondary`):
   `helpers/style.html`; single blocks can override rounding and shadow with
   `rounded` and `shadow` (see [Blocks](blocks/README.md#rounding-and-shadows)).
 
+  In `modern`, titles (`h1`–`h3`) and leads get evenly distributed line
+  breaks (`text-wrap: balance`).
+
+- `view_transitions`  
+  `true`: pages cross-fade when a link is followed, instead of switching
+  hard. Default `false`. CSS only, no JavaScript, off with reduced motion. With
+  the navbar style `modern` the bar stays in place during the change. Works in
+  Chrome and Edge from 126 and Safari from 18.2; other browsers ignore the rule
+  and change pages as usual.
+
+- `reveal`  
+  `true`: blocks with the field `reveal` fade in when they are scrolled into
+  view (see [Blocks](blocks/README.md#fade-in-on-scroll)). Default `false`; then
+  the field has no effect and no script is added.
+
 - `css_vars`  
   Optional map of CSS variables, written into a `<style>` block in the
   `<head>` only if set. Use it to change Bootstrap's variables site-wide,

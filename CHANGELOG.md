@@ -32,6 +32,12 @@ All **future changes specific to Felmdrav** will continue to be documented in th
 - Partial `helpers/render-block.html`: single place that renders a block, used by `home.sections` and the `block` shortcode.
 - Block `hero-full`: `height: screen` (visible screen minus the navbar), `valign`, `overlay_style: gradient`, `eyebrow`, `title_size`, `scroll_hint` (arrow to the content below), `behind_navbar` (image starts behind the `modern` navbar) and `image.position`. With `bleed` the image is loaded for the full screen width. Without them the output is unchanged. i18n key `scrollDown` (en, de). Docs in `docs/blocks/hero-full.md`, example on the home page of the exampleSite.
 - `params.navbar.height`: height of the navbar for the new `hero-full` options and for jumps to anchors with the navbar style `modern`.
+- `params.theme.view_transitions` (default `false`): pages cross-fade, CSS only; the `modern` navbar stays in place.
+- `params.theme.reveal` (default `false`) and block field `reveal` (`fade`, `fade-up`): blocks appear when scrolled into view. Everything stays visible without JavaScript, with reduced motion and in print.
+
+### Changed
+
+- Style `modern`: evenly distributed line breaks in `h1`–`h3` and `.lead` (`text-wrap: balance`).
 
 ## 0.4.0 - 2026-12-19
 
