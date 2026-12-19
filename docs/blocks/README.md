@@ -7,7 +7,10 @@
 [Features Cards](features-cards.md) ·
 [Hero Full](hero-full.md) ·
 [CTA](cta.md) ·
-[Gallery](gallery.md)
+[Gallery](gallery.md) ·
+[Stats](stats.md) ·
+[Steps](steps.md) ·
+[FAQ](faq.md)
 
 
 
@@ -112,7 +115,8 @@ This design keeps responsibilities clean:
 
 ## Rounding and shadows
 
-Blocks with a visible element (image, card, band, icon square) accept two
+Blocks with a visible element (image, card, band, icon square, stats box,
+steps list; not `faq`) accept two
 optional fields, `rounded` and `shadow`. They can be set in the block's front
 matter, per section in `home.sections` or as `block` shortcode parameters; the
 section value wins. Without them, the defaults of the active style
@@ -176,6 +180,15 @@ classes from the partial `helpers/decor.html`.
 
 * **[`gallery`](gallery.md)**
   Image grid with captions; a click opens an enlarged view (modal with carousel).
+
+* **[`stats`](stats.md)**
+  Row of large numbers with labels and optional icons.
+
+* **[`steps`](steps.md)**
+  Numbered steps with Markdown text and optional images.
+
+* **[`faq`](faq.md)**
+  Questions and answers as an accordion.
 
 
 --- 

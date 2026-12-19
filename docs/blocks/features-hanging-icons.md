@@ -7,7 +7,10 @@
 [Features Cards](features-cards.md) ·
 [Hero Full](hero-full.md) ·
 [CTA](cta.md) ·
-[Gallery](gallery.md)
+[Gallery](gallery.md) ·
+[Stats](stats.md) ·
+[Steps](steps.md) ·
+[FAQ](faq.md)
 
 
 

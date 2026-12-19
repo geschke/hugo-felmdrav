@@ -1,0 +1,57 @@
+{{- /*
+  Block "steps": numbered steps as a Bootstrap numbered list group.
+  Fields: title, items (title, text as Markdown, optional image and alt),
+  heading (h2 default), rounded and shadow of the list (see
+  helpers/decor.html). heading, rounded and shadow can also be set per
+  section or block shortcode call. The Markdown content of the block bundle
+  is rendered below the title.
+  Images are looked up like all block images (block resource, assets/, path
+  as given) and get srcset with params.images.format.
+*/ -}}
+{{- $sec := .section | default dict -}}
+{{- $block := .block -}}
+
+{{- if not $block -}}
+  {{- return -}}
+{{- end -}}
+
+{{- $title := $block.Title | default "" -}}
+{{- $items := $block.Params.items | default (slice) -}}
+
+{{- $heading := $sec.heading | default ($block.Params.heading | default "h2") -}}
+{{- if not (in (slice "h1" "h2" "h3" "h4" "h5" "h6") $heading) -}}{{- $heading = "h2" -}}{{- end -}}
+
+{{- with $items }}
+<section class="{{ partialCached "helpers/style.html" "steps.section" "steps.section" }}">
+  {{- if $title }}
+  {{ printf "<%s class=\"%s\">" $heading (partialCached "helpers/style.html" "features.title" "features.title") | safeHTML }}{{ $title }}{{ printf "</%s>" $heading | safeHTML }}
+  {{- end }}
+  {{- with $block.Content }}
+  <div class="mb-3">{{ . }}</div>
+  {{- end }}
+
+  <ol class="list-group list-group-numbered {{ partial "helpers/decor.html" (dict "key" "steps.list" "block" $block "section" $sec) }}">
+    {{- range $it := . }}
+    <li class="list-group-item d-flex align-items-start gap-3 py-3">
+      <div class="me-auto">
+        {{- with .title }}
+        <div class="fw-bold">{{ . }}</div>
+        {{- end }}
+        {{- with .text }}
+        <div>{{ $block.RenderString . }}</div>
+        {{- end }}
+      </div>
+      {{- with .image }}
+      {{- $img := partial "helpers/image-data.html" (dict "page" $block "src" .) }}
+      <div class="col-3 col-lg-2 flex-shrink-0">
+        <img src="{{ $img.src }}"
+          {{- with $img.srcset }} srcset="{{ . }}" sizes="(min-width: 992px) 17vw, 25vw"{{ end }}
+          {{- with $img.width }} width="{{ . }}" height="{{ $img.height }}"{{ end }}
+          class="img-fluid rounded" alt="{{ $it.alt | default "" }}" loading="lazy">
+      </div>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ol>
+</section>
+{{- end -}}

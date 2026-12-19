@@ -1,0 +1,52 @@
+{{- /*
+  Block "stats": row of large numbers with labels.
+  Fields: title, items (value, label, icon as "bi bi-…"), columns (1-6,
+  default: number of items, at most 4), heading (h2 default), rounded and
+  shadow (see helpers/decor.html). columns, heading, rounded and shadow can
+  also be set per section or block shortcode call. The Markdown content of
+  the block bundle is rendered below the title.
+*/ -}}
+{{- $sec := .section | default dict -}}
+{{- $block := .block -}}
+
+{{- if not $block -}}
+  {{- return -}}
+{{- end -}}
+
+{{- $title := $block.Title | default "" -}}
+{{- $items := $block.Params.items | default (slice) -}}
+
+{{- $count := len $items -}}
+{{- $cols := int ($sec.columns | default ($block.Params.columns | default (cond (gt $count 4) 4 $count))) -}}
+{{- if lt $cols 1 -}}{{- $cols = 1 -}}{{- end -}}
+{{- if gt $cols 6 -}}{{- $cols = 6 -}}{{- end -}}
+
+{{- $heading := $sec.heading | default ($block.Params.heading | default "h2") -}}
+{{- if not (in (slice "h1" "h2" "h3" "h4" "h5" "h6") $heading) -}}{{- $heading = "h2" -}}{{- end -}}
+
+{{- with $items }}
+<section class="{{ partialCached "helpers/style.html" "stats.section" "stats.section" }}">
+  {{- if $title }}
+  {{ printf "<%s class=\"%s\">" $heading (partialCached "helpers/style.html" "features.title" "features.title") | safeHTML }}{{ $title }}{{ printf "</%s>" $heading | safeHTML }}
+  {{- end }}
+  {{- with $block.Content }}
+  <div class="mb-3">{{ . }}</div>
+  {{- end }}
+
+  <div class="row row-cols-{{ cond (gt $cols 1) 2 1 }} row-cols-md-{{ $cols }} g-4 py-2 text-center">
+    {{- range . }}
+    <div class="col">
+      <div class="h-100 {{ partial "helpers/decor.html" (dict "key" "stats.item" "block" $block "section" $sec) }}">
+        {{- with .icon }}
+        <i class="{{ . }} d-block fs-2 text-primary mb-2" aria-hidden="true"></i>
+        {{- end }}
+        <p class="display-5 fw-bold text-body-emphasis lh-1 mb-2">{{ .value }}</p>
+        {{- with .label }}
+        <p class="mb-0 text-body-secondary">{{ . }}</p>
+        {{- end }}
+      </div>
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{- end -}}

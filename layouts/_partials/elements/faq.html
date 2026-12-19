@@ -1,0 +1,68 @@
+{{- /*
+  Block "faq": questions and answers as a Bootstrap accordion.
+  Fields: title, items (question, answer as Markdown), open_first (default
+  false), always_open (default false: opening one answer closes the others),
+  flush (default false: accordion-flush, no outer borders and corners),
+  heading (h2 default; questions use the next level). open_first,
+  always_open, flush and heading can also be set per section or block
+  shortcode call. The Markdown content of the block bundle is rendered below
+  the title.
+  The look (borders, corners, colors) is that of the Bootstrap or Bootswatch
+  theme's accordion. IDs are unique per page, block and section settings.
+*/ -}}
+{{- $root := .root -}}
+{{- $sec := .section | default dict -}}
+{{- $block := .block -}}
+
+{{- if not $block -}}
+  {{- return -}}
+{{- end -}}
+
+{{- $title := $block.Title | default "" -}}
+{{- $items := $block.Params.items | default (slice) -}}
+
+{{- /* Boolean options: false is a valid value, so check for presence; section wins */ -}}
+{{- $opts := dict "open_first" false "always_open" false "flush" false -}}
+{{- range $name, $_ := $opts -}}
+  {{- $v := false -}}
+  {{- if isset $block.Params $name -}}{{- $v = index $block.Params $name -}}{{- end -}}
+  {{- if isset $sec $name -}}{{- $v = index $sec $name -}}{{- end -}}
+  {{- $opts = merge $opts (dict $name (in (slice true "true") $v)) -}}
+{{- end -}}
+
+{{- $heading := $sec.heading | default ($block.Params.heading | default "h2") -}}
+{{- if not (in (slice "h1" "h2" "h3" "h4" "h5" "h6") $heading) -}}{{- $heading = "h2" -}}{{- end -}}
+{{- $level := int (strings.TrimPrefix "h" $heading) -}}
+{{- $qHeading := printf "h%d" (cond (lt $level 6) (add $level 1) 6) -}}
+
+{{- $id := printf "faq-%s" (substr (md5 (printf "%s|%s|%s" $root.RelPermalink $block.Path (jsonify $sec))) 0 10) -}}
+
+{{- with $items }}
+<section class="{{ partialCached "helpers/style.html" "faq.section" "faq.section" }}">
+  {{- if $title }}
+  {{ printf "<%s class=\"%s\">" $heading (partialCached "helpers/style.html" "features.title" "features.title") | safeHTML }}{{ $title }}{{ printf "</%s>" $heading | safeHTML }}
+  {{- end }}
+  {{- with $block.Content }}
+  <div class="mb-3">{{ . }}</div>
+  {{- end }}
+
+  <div class="accordion{{ if $opts.flush }} accordion-flush{{ end }}" id="{{ $id }}">
+    {{- range $i, $it := . }}
+    {{- $open := and $opts.open_first (eq $i 0) }}
+    {{- $itemId := printf "%s-%d" $id (add $i 1) }}
+    <div class="accordion-item">
+      {{ printf "<%s class=\"accordion-header\">" $qHeading | safeHTML }}
+        <button class="accordion-button{{ if not $open }} collapsed{{ end }}" type="button" data-bs-toggle="collapse" data-bs-target="#{{ $itemId }}" aria-expanded="{{ $open }}" aria-controls="{{ $itemId }}" id="{{ $itemId }}-q">
+          {{ $it.question }}
+        </button>
+      {{ printf "</%s>" $qHeading | safeHTML }}
+      <div id="{{ $itemId }}" class="accordion-collapse collapse{{ if $open }} show{{ end }}" role="region" aria-labelledby="{{ $itemId }}-q"{{ if not $opts.always_open }} data-bs-parent="#{{ $id }}"{{ end }}>
+        <div class="accordion-body">
+          {{ $block.RenderString ($it.answer | default "") }}
+        </div>
+      </div>
+    </div>
+    {{- end }}
+  </div>
+</section>
+{{- end -}}
