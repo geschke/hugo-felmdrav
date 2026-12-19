@@ -1,6 +1,7 @@
 ---
 title: "Hero heading, full width"
-lead: "A background image, a darkening overlay and text on top. Bootstrap classes only."
+eyebrow: "Full screen"
+lead: "From edge to edge, as high as the screen, with a gradient and an arrow to the content below."
 buttons:
   - text: "Primary action"
     ref: "posts"
@@ -11,8 +12,13 @@ buttons:
 image:
   src: "hero-full.jpg"
   alt: ""
-overlay: 50
-align: "center"
-height: "md"
+overlay: 75
+overlay_style: "gradient"
+align: "start"
+valign: "end"
+height: "screen"
 heading: "h2"
+title_size: 3
+scroll_hint: true
+bleed: true
 ---

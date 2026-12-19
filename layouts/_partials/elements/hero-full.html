@@ -1,11 +1,20 @@
 {{- /*
   Block "hero-full": hero with a background image, a darkening overlay and
   text on top. Bootstrap classes only (position, object-fit, bg-opacity).
-  Fields: title, lead, buttons, image (src, alt; empty alt = decorative),
-  overlay (0, 25, 50, 75; default 50), align (start, center, end; default
-  center), height (sm, md, lg, full; default md), heading (h1 default, h2-h6).
-  overlay, align, height and heading can also be set per section or block
-  shortcode call. The Markdown content of the block bundle goes below the lead.
+  Fields: title, lead, buttons, image (src, alt; empty alt = decorative;
+  position = object-position), eyebrow (small pill above the title),
+  overlay (0, 25, 50, 75; default 50), overlay_style (solid, gradient),
+  align (start, center, end; default center), valign (start, center, end;
+  default center), height (sm, md, lg, full, screen; default md),
+  heading (h1 default, h2-h6), title_size (1-6; default 5, Bootstrap
+  display-*), scroll_hint (arrow to the content below), behind_navbar (starts
+  behind the sticky navbar; needs bleed and navbar style "modern").
+  All but title, lead, buttons, image and eyebrow can also be set per section
+  or block shortcode call. The Markdown content goes below the lead.
+
+  Inline styles: Bootstrap has no utilities for viewport heights minus the
+  navbar, gradients and object-position. svh is the visible height on mobile
+  browsers with an address bar, vh the fallback.
 */ -}}
 {{- $root := .root -}}
 {{- $sec := .section | default dict -}}
@@ -49,34 +58,77 @@
 {{- if eq $height "full" -}}{{- $heightClass = "min-vh-100" -}}
 {{- else if eq $height "lg" -}}{{- $minHeight = "75vh" -}}
 {{- else if eq $height "sm" -}}{{- $minHeight = "" -}}
-{{- else -}}{{- $minHeight = "50vh" -}}
+{{- else if ne $height "screen" -}}{{- $minHeight = "50vh" -}}
+{{- end -}}
+
+{{- /* Options that can be set per section, shortcode or block ("true" as string from shortcodes) */ -}}
+{{- $opts := dict "valign" "center" "overlay_style" "solid" "title_size" "5" "scroll_hint" "false" "behind_navbar" "false" -}}
+{{- range $name, $_ := $opts -}}
+  {{- if isset $sec $name -}}{{- $opts = merge $opts (dict $name (lower (printf "%v" (index $sec $name)))) -}}
+  {{- else if isset $block.Params $name -}}{{- $opts = merge $opts (dict $name (lower (printf "%v" (index $block.Params $name)))) -}}
+  {{- end -}}
+{{- end -}}
+{{- $valign := $opts.valign -}}
+{{- if not (in (slice "start" "center" "end") $valign) -}}{{- $valign = "center" -}}{{- end -}}
+{{- $titleSize := $opts.title_size -}}
+{{- if not (in (slice "1" "2" "3" "4" "5" "6") $titleSize) -}}{{- $titleSize = "5" -}}{{- end -}}
+{{- $hint := eq $opts.scroll_hint "true" -}}
+{{- $id := printf "below-hero-%s" (substr (md5 (printf "%s|%s|%s" $root.RelPermalink $block.Path (jsonify $sec))) 0 10) -}}
+
+{{- /* Navbar: height (configured) and space it takes above the hero */ -}}
+{{- $navStyle := site.Params.navbar.style | default "fixed-top" -}}
+{{- with $root.Params.navbar.style -}}{{- $navStyle = . -}}{{- end -}}
+{{- $navHeight := site.Params.navbar.height | default "4.5rem" -}}
+{{- $modernNav := eq $navStyle "modern" -}}
+{{- /* header_modern.html has mb-4 (1.5rem) below the bar */ -}}
+{{- $navSpace := cond $modernNav (printf "(%s + 1.5rem)" $navHeight) $navHeight -}}
+{{- $behind := and (eq $opts.behind_navbar "true") $modernNav (eq $sec.edge true) -}}
+
+{{- $styles := slice -}}
+{{- if eq $height "screen" -}}
+  {{- if $behind -}}
+    {{- $styles = $styles | append "min-height: 100vh" "min-height: 100svh" -}}
+  {{- else -}}
+    {{- $styles = $styles | append (printf "min-height: calc(100vh - %s)" $navSpace) (printf "min-height: calc(100svh - %s)" $navSpace) -}}
+  {{- end -}}
+{{- else if $minHeight -}}
+  {{- $styles = $styles | append (printf "min-height: %s" $minHeight) -}}
 {{- end -}}
 
 {{- $heading := $sec.heading | default ($block.Params.heading | default "h1") -}}
 {{- if not (in (slice "h1" "h2" "h3" "h4" "h5" "h6") $heading) -}}{{- $heading = "h1" -}}{{- end -}}
 
 {{- $hasImage := ne $data.src "" -}}
+{{- $position := "" -}}
+{{- if reflect.IsMap $img -}}{{- $position = $img.position | default "" -}}{{- end -}}
 {{- $justify := dict "start" "justify-content-start" "center" "justify-content-center" "end" "justify-content-end" -}}
 {{- $buttonJustify := dict "start" "" "center" " justify-content-center" "end" " justify-content-end" -}}
 
-<section class="position-relative overflow-hidden d-flex align-items-center {{ partial "helpers/decor.html" (dict "key" "hero-full.section" "block" $block "section" $sec) }}{{ with $heightClass }} {{ . }}{{ end }}"
-  {{- with $minHeight }} style="min-height: {{ . }}"{{ end }}>
+<section class="position-relative overflow-hidden d-flex align-items-{{ $valign }} {{ partial "helpers/decor.html" (dict "key" "hero-full.section" "block" $block "section" $sec) }}{{ with $heightClass }} {{ . }}{{ end }}"
+  {{- with $styles }} style="{{ delimit . "; " | safeCSS }}"{{ end }}>
 
   {{- if $hasImage }}
   <img src="{{ $data.src }}"
     {{- with $data.srcset }} srcset="{{ . }}" sizes="{{ if $sec.edge }}100vw{{ else }}(min-width: 1400px) 1320px, 100vw{{ end }}"{{ end }}
     {{- with $data.width }} width="{{ . }}" height="{{ $data.height }}"{{ end }}
-    class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" alt="{{ $alt }}">
-    {{- if gt $overlay 0 }}
+    class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover"{{ with $position }} style="object-position: {{ . }}"{{ end }} alt="{{ $alt }}">
+    {{- if and (gt $overlay 0) (eq $opts.overlay_style "gradient") }}
+  <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(to top, rgba(0,0,0,{{ div (float $overlay) 100 }}), rgba(0,0,0,.05))" aria-hidden="true"></div>
+    {{- else if gt $overlay 0 }}
   <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-{{ $overlay }}" aria-hidden="true"></div>
     {{- end }}
   {{- end }}
 
-  <div class="position-relative {{ if $sec.edge }}container{{ else }}w-100 px-4 px-md-5{{ end }} py-5{{ if $hasImage }} text-white{{ end }}">
+  <div class="position-relative {{ if $sec.edge }}container{{ else }}w-100 px-4 px-md-5{{ end }} py-5{{ if $hasImage }} text-white{{ end }}"
+    {{- if $behind }} style="padding-top: calc({{ $navHeight }} + 2rem) !important{{ if $hint }}; padding-bottom: 6rem !important{{ end }}"
+    {{- else if $hint }} style="padding-bottom: 6rem !important"{{ end }}>
     <div class="row {{ index $justify $align }}">
       <div class="col-lg-8 text-{{ $align }}">
+        {{- with $block.Params.eyebrow }}
+        <p class="mb-0"><span class="badge rounded-pill {{ if $hasImage }}text-bg-light{{ else }}text-bg-primary{{ end }} mb-3">{{ $block.RenderString . }}</span></p>
+        {{- end }}
         {{- if $title }}
-        {{ printf "<%s class=\"display-5 fw-bold lh-1 mb-3\">" $heading | safeHTML }}{{ $title }}{{ printf "</%s>" $heading | safeHTML }}
+        {{ printf "<%s class=\"display-%s fw-bold lh-1 mb-3\">" $heading $titleSize | safeHTML }}{{ $title }}{{ printf "</%s>" $heading | safeHTML }}
         {{- end }}
         {{- with $lead }}
         <p class="lead mb-4{{ with partialCached "helpers/style.html" "hero.lead" "hero.lead" }} {{ . }}{{ end }}">{{ . }}</p>
@@ -92,4 +144,20 @@
       </div>
     </div>
   </div>
+
+  {{- if $hint }}
+  {{- /* Arrow to an empty anchor right below the hero, unique per page and block */}}
+  {{- $label := i18n "scrollDown" | default "Scroll down" }}
+  <a class="btn {{ if $hasImage }}btn-outline-light{{ else }}btn-outline-secondary{{ end }} rounded-circle position-absolute bottom-0 start-50 translate-middle-x mb-3 px-2" href="#{{ $id }}" aria-label="{{ $label }}" title="{{ $label }}"><i class="bi bi-chevron-down fs-5 d-block px-1" aria-hidden="true"></i></a>
+  {{- end }}
 </section>
+{{- if $behind }}
+{{- /* Takes the navbar out of the flow on this page: the hero starts at the top
+     and the opened mobile menu covers it instead of pushing it down */}}
+<style>header.sticky-top{ position: fixed; left: 0; right: 0; }</style>
+{{- end }}
+{{- if $hint }}
+{{- /* Stop right below the navbar. With the modern navbar the page already
+     keeps that distance plus 2.5rem (scroll-padding-top in head.html). */}}
+<div id="{{ $id }}" style="scroll-margin-top: {{ if $modernNav }}-2.5rem{{ else if eq $navStyle "fixed-top" }}{{ $navHeight }}{{ else }}0{{ end }}"></div>
+{{- end }}

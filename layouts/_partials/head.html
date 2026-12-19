@@ -158,7 +158,7 @@
 
 
     {{ if eq $navbarStyle "modern" }}/* Jumps to anchors stop below the sticky navbar */
-    html{ scroll-padding-top: 7rem; }
+    html{ scroll-padding-top: {{ with site.Params.navbar.height }}calc({{ . | safeCSS }} + 2.5rem){{ else }}7rem{{ end }}; }
     {{ end }}body{
       {{- if eq $navbarStyle "fixed-top" -}}
         {{- $paddingTop := 60 -}}

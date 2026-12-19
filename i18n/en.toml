@@ -42,3 +42,6 @@ other = "Previous image"
 
 [galleryNext]
 other = "Next image"
+
+[scrollDown]
+other = "Scroll down"

@@ -152,6 +152,20 @@ of the variant's navbar colors, so the links stay readable in every variant.
 `adjust_header` have no effect in this style. `brand_image` works as in
 `fixed-top`.
 
+#### Navbar height
+
+```toml
+[params.navbar]
+height = "79px"               # any CSS length; default: "4.5rem"
+```
+
+Tells the theme how high the navbar is (with `float = true` including the space
+above the pill). It does not change the navbar. It is used by the block
+[`hero-full`](blocks/hero-full.md) (`height: screen`, `behind_navbar`,
+`scroll_hint`) and, with the style `modern`, for the distance when jumping to
+anchors. The real height depends on the Bootswatch variant and the font; measure
+it in the browser's developer tools.
+
 #### Own header
 
 The partial `header.html` picks the navbar style. To use a header of your own,

@@ -42,3 +42,6 @@ other = "Vorheriges Bild"
 
 [galleryNext]
 other = "Nächstes Bild"
+
+[scrollDown]
+other = "Nach unten scrollen"
