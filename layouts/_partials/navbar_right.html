@@ -1,8 +1,10 @@
 {{- /*
   Right-side navbar slot. By default it shows the language switcher on
   multilingual sites; disable it with params.navbar.language_switcher = false.
-  Override this partial in your site to put anything else here.
+  With params.navbar.color_mode_toggle = true, the color mode toggle comes
+  first. Override this partial in your site to put anything else here.
 */ -}}
+{{- partial "color_mode_toggle.html" . -}}
 {{- if ne site.Params.navbar.language_switcher false -}}
   {{- partial "language_switcher.html" . -}}
 {{- end -}}

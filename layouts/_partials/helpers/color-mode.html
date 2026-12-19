@@ -1,0 +1,26 @@
+{{- /*
+  Color mode settings (Bootstrap 5.3 data-bs-theme).
+
+  Usage: {{ $cm := partialCached "helpers/color-mode.html" . "color-mode" }}
+
+  Reads params.theme.color_mode ("light", "dark" or "auto"; default: not set)
+  and params.navbar.color_mode_toggle (default false). Returns a dict:
+    enabled  false if neither option is set: the theme then adds nothing
+    mode     the configured mode, "light" if only the toggle is enabled
+    toggle   true if the navbar toggle is enabled
+    attr     value for data-bs-theme on <html> ("light"/"dark"; "" for auto,
+             which is resolved by the script)
+    script   true if the head script is needed (auto or toggle)
+  An unknown color_mode value is reported with a warning and ignored.
+*/ -}}
+{{- $mode := site.Params.theme.color_mode | default "" | lower -}}
+{{- if and $mode (not (in (slice "light" "dark" "auto") $mode)) -}}
+  {{- warnf "params.theme.color_mode: %q is not one of light, dark, auto; ignored" $mode -}}
+  {{- $mode = "" -}}
+{{- end -}}
+{{- $toggle := eq site.Params.navbar.color_mode_toggle true -}}
+{{- $enabled := or (ne $mode "") $toggle -}}
+{{- if and $toggle (not $mode) -}}{{- $mode = "light" -}}{{- end -}}
+{{- $attr := cond (eq $mode "auto") "" $mode -}}
+{{- $script := or (eq $mode "auto") $toggle -}}
+{{- return dict "enabled" $enabled "mode" $mode "toggle" $toggle "attr" $attr "script" $script -}}

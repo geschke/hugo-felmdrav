@@ -1,0 +1,59 @@
+{{- /*
+  Color mode script (params.theme.color_mode = "auto" or
+  params.navbar.color_mode_toggle = true). Included in the <head> before the
+  stylesheets, so the page is drawn in the right mode from the start (no
+  flash). Follows the pattern of Bootstrap's "Color modes" documentation:
+  the visitor's choice is kept in localStorage (every access in try/catch),
+  "auto" follows prefers-color-scheme and reacts to changes.
+  Nothing is output if no color mode option is set.
+*/ -}}
+{{- $cm := partialCached "helpers/color-mode.html" . "color-mode" -}}
+{{- if $cm.script }}
+  <script>
+    (() => {
+      'use strict'
+      const key = 'felmdrav-color-mode'
+      const fallback = {{ $cm.mode }}
+      const modes = ['light', 'dark', 'auto']
+      const icons = { light: 'bi-sun-fill', dark: 'bi-moon-stars-fill', auto: 'bi-circle-half' }
+      const media = window.matchMedia('(prefers-color-scheme: dark)')
+
+      const getStored = () => { try { return localStorage.getItem(key) } catch (e) { return null } }
+      const setStored = (mode) => { try { localStorage.setItem(key, mode) } catch (e) { /* storage blocked */ } }
+      const preferred = () => { const s = getStored(); return modes.includes(s) ? s : fallback }
+      const apply = (mode) => {
+        const theme = mode === 'auto' ? (media.matches ? 'dark' : 'light') : mode
+        document.documentElement.setAttribute('data-bs-theme', theme)
+      }
+
+      apply(preferred())
+      media.addEventListener('change', () => { if (preferred() === 'auto') apply('auto') })
+      {{- if $cm.toggle }}
+
+      // Navbar toggle (color_mode_toggle.html): mark the active entry, show its icon
+      const show = (mode) => {
+        document.querySelectorAll('[data-bs-theme-value]').forEach((btn) => {
+          const active = btn.getAttribute('data-bs-theme-value') === mode
+          btn.classList.toggle('active', active)
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false')
+        })
+        document.querySelectorAll('[data-fd-color-icon]').forEach((icon) => {
+          icon.className = 'bi ' + icons[mode]
+        })
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        show(preferred())
+        document.querySelectorAll('[data-bs-theme-value]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const mode = btn.getAttribute('data-bs-theme-value')
+            setStored(mode)
+            apply(mode)
+            show(mode)
+          })
+        })
+      })
+      {{- end }}
+    })()
+  </script>
+{{- end -}}

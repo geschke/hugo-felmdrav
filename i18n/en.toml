@@ -15,3 +15,15 @@ other = "Words"
 
 [languageSwitcher]
 other = "Language"
+
+[colorMode]
+other = "Color mode"
+
+[colorModeLight]
+other = "Light"
+
+[colorModeDark]
+other = "Dark"
+
+[colorModeAuto]
+other = "Auto"

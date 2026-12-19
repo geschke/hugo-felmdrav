@@ -114,6 +114,14 @@ Navigation settings are defined under `[params.navbar]`.
   affected. The switcher is the partial `language_switcher.html`; the slot
   itself is `navbar_right.html` and can still be overridden.
 
+- `color_mode_toggle`  
+  Shows a color mode dropdown (light, dark, auto) in the right part of the
+  navbar, before the language switcher. The button shows the icon of the
+  current mode; the visitor's choice is kept in the browser (`localStorage`).
+  Labels come from the theme's i18n files (en, de; other languages fall back
+  to English). Default: `false`. Works together with `params.theme.color_mode`
+  (see [Color Mode](#color-mode)); without it, the toggle starts in `light`.
+
 Multilingual sites also get `<link rel="alternate" hreflang="…">` tags in the
 `<head>` for all translations of the current page.
 
@@ -188,6 +196,50 @@ included with Felmdrav.
   `@import`. Default: `true` (imports are kept). Set to `false` to strip these
   imports from the CSS bundle, so no request goes to Google; the variant then
   falls back to its local font stack.
+
+#### Color Mode
+
+- `color_mode`  
+  `"light"`, `"dark"` or `"auto"`. Not set by default: the theme then adds
+  nothing and pages look as before (light). The theme sets Bootstrap's
+  `data-bs-theme` on the `<html>` element; colors come from Bootstrap (or the
+  Bootswatch variant), there is no color logic of its own.
+  - `light` / `dark`: fixed mode, written directly into the HTML, no script.
+  - `auto`: follows the system setting (`prefers-color-scheme`) and reacts to
+    changes. A small script in the `<head>`, before the stylesheets, sets the
+    mode before the page is drawn, so nothing flashes. Without JavaScript the
+    page stays light.
+
+  Visitors can choose themselves with `params.navbar.color_mode_toggle = true`;
+  their choice wins over `color_mode`, which is then the starting value.
+
+```toml
+[params.theme]
+color_mode = "auto"
+
+[params.navbar]
+color_mode_toggle = true
+```
+
+Fixed colors from the configuration stay the same in both modes, on purpose:
+the header colors (`header.colors.*`), `background_color`, the footer and
+subfooter colors (`footer.*_color`, `subfooter.*_color`) and the navbar
+`background_color`. Leave them empty to get Bootstrap's colors for each mode.
+For the navbar, `navbar-dark` with `bg-dark` or `bg-primary` works in both
+modes; `bg-light` stays light in dark mode, `bg-body-tertiary` adapts.
+
+Bootswatch variants in dark mode (all ship Bootstrap's dark colors; tested on
+a page with blocks, `btn-primary` and `btn-outline-secondary`):
+
+- **Good:** default Bootstrap, brite, flatly, journal, kdo_flatly, litera,
+  lumen, lux, malibu, materia, minty, morph, pulse, sandstone, simplex,
+  sketchy, spacelab, united, versa, yeti.
+- **Weak contrast for secondary buttons** (dark secondary color, outline
+  buttons hard to see): bolt, btcn, calabaza, cerulean, cosmo, hoff, kdo2,
+  kunsch, minim, sonic; zephyr (outline secondary label invisible).
+- **No real effect:** cyborg, darkly, slate, slate_accessibility_ready, solar,
+  superhero and vapor are dark in both modes; quartz keeps its colorful
+  gradient background.
 
 #### Style
 

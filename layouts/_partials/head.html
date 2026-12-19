@@ -7,6 +7,7 @@
   </title>
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- partial "color_mode.html" . }}
 
   {{ range $metaName, $metaValue := .Site.Params.meta }}
     <meta name="{{ $metaName }}" content="{{ htmlUnescape $metaValue }}">

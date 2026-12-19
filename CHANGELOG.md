@@ -29,6 +29,9 @@ All **future changes specific to Felmdrav** will continue to be documented in th
 ### Added
 
 - Option `params.theme.style`: `"classic"` (default, unchanged look) or `"modern"` (rounder corners, soft shadows, more space between blocks, navbar with a light shadow, footer with a top border, linked cards lift on hover unless reduced motion is preferred). Built from Bootstrap utility classes and Bootstrap's own CSS variables under `html[data-fd-style="modern"]`; the theme sets `data-fd-style` on `<html>`. Block, navbar and footer templates get their spacing, rounding and shadow classes from the new partial `helpers/style.html`; for `classic` it returns exactly the previous classes.
+- Option `params.theme.color_mode` (`"light"`, `"dark"`, `"auto"`; default not set, pages unchanged): sets Bootstrap's `data-bs-theme` on `<html>`. `auto` follows `prefers-color-scheme` via a small script in the `<head>` before the stylesheets (partial `color_mode.html`, Bootstrap's color mode pattern, `localStorage` access in `try/catch`), so there is no flash.
+- Option `params.navbar.color_mode_toggle` (default `false`): light/dark/auto dropdown in the navbar before the language switcher (partial `color_mode_toggle.html`, Bootstrap Icons, `aria-label`, `aria-pressed`). i18n keys `colorMode`, `colorModeLight`, `colorModeDark`, `colorModeAuto` (en, de). Settings are read in `helpers/color-mode.html`.
+- Docs: which fixed colors stay the same in dark mode, and how the Bootswatch variants look in dark mode.
 - Option `params.theme.css_vars`: map of CSS variables written into the `<head>` (only if set), e.g. `"--bs-border-radius" = "1rem"`.
 
 ## 0.3.0 - 2026-12-19

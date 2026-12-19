@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="{{- .Site.Language.Locale | default "" -}}" data-fd-style="{{ partialCached "helpers/style.html" "name" "name" }}">
+<html lang="{{- .Site.Language.Locale | default "" -}}" data-fd-style="{{ partialCached "helpers/style.html" "name" "name" }}"
+  {{- with (partialCached "helpers/color-mode.html" . "color-mode").attr }} data-bs-theme="{{ . }}"{{ end }}>
 
 {{ partial "head.html" . }}
 
