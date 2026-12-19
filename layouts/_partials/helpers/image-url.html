@@ -1,7 +1,9 @@
 {{- /*
   Resolve an image reference from front matter to a URL.
 
-  Usage: {{ $url := partial "helpers/image-url.html" (dict "page" $block "src" $src) }}
+  Usage:
+    {{ $url := partial "helpers/image-url.html" (dict "page" $block "src" $src) }}
+    {{ $url := partial "helpers/image-url.html" (dict "page" $block "src" $src "width" 960) }}
 
   Lookup order:
     1. Page resource of the given page or bundle (e.g. "hero.png" next to index.md)
@@ -11,22 +13,11 @@
 
   Query strings and fragments are ignored for the lookup. External URLs
   (with a scheme) are returned unchanged. Returns "" if src is empty.
+
+  With params.images.format set, raster resources are converted (see
+  helpers/image-data.html): one image at the original size, or at "width"
+  if given (never upscaled). For <img> tags prefer helpers/image-data.html,
+  which also returns srcset, width and height.
 */ -}}
-{{- $page := .page -}}
-{{- $src := .src | default "" -}}
-{{- $url := "" -}}
-{{- with $src -}}
-  {{- $url = . -}}
-  {{- $u := urls.Parse $src -}}
-  {{- /* Look up local files only, by path (query string and fragment ignored) */ -}}
-  {{- if and (not $u.Scheme) $u.Path -}}
-    {{- $path := $u.Path -}}
-    {{- $res := "" -}}
-    {{- with $page -}}{{- $res = .Resources.GetMatch $path -}}{{- end -}}
-    {{- if not $res -}}
-      {{- $res = resources.Get (strings.TrimPrefix "/" $path) -}}
-    {{- end -}}
-    {{- with $res -}}{{- $url = .RelPermalink -}}{{- end -}}
-  {{- end -}}
-{{- end -}}
-{{- return $url -}}
+{{- $data := partial "helpers/image-data.html" (dict "page" .page "src" .src "width" .width "srcset" false) -}}
+{{- return $data.src -}}

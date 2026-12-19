@@ -36,6 +36,51 @@ blocks can reuse:
 ```
 
 
+## Web formats and responsive images
+
+Large PNG screenshots or photos can be delivered in a smaller web format
+without touching the content. Configure under `[params.images]`:
+
+```toml
+[params.images]
+format = "webp"                    # default "": images are delivered as they are
+quality = 85                       # 1-100, default: Hugo's (75)
+srcset_widths = [640, 960, 1280]   # default
+```
+
+* `format`
+  Target format for raster images found as **page resource** or in **`assets/`**
+  (JPEG, PNG, WebP, TIFF, BMP). `"webp"` is recommended and works with the
+  standard (non-extended) Hugo edition. Images in `static/`, external URLs,
+  SVG and GIF stay unchanged, and so do files Hugo cannot read (e.g. a JPEG
+  named `.png`). Only the converted files are published, not the original.
+* `quality`
+  Encoder quality. Lower values give smaller files; with screenshots and
+  textures, values below about 80 can blur fine detail.
+* `srcset_widths`
+  Widths for responsive images. Each width below the original's gets its own
+  file, the original size is always added, nothing is upscaled.
+
+Where it applies:
+
+| Place | Output |
+|---|---|
+| `hero-split`, `hero-centered`, Markdown images | `<img>` with `srcset`, `sizes`, `width`, `height` |
+| `features-cards` (CSS background), `featured-posts` | one converted image at the original size |
+| `extended_rendering = true` | the processed image (resize, filters, …) is converted as the last step |
+
+The partial `helpers/image-data.html` returns `src`, `srcset`, `width` and
+`height` for custom templates:
+
+```go-html-template
+{{ $img := partial "helpers/image-data.html" (dict "page" $block "src" $src) }}
+<img src="{{ $img.src }}"{{ with $img.srcset }} srcset="{{ . }}" sizes="100vw"{{ end }} alt="">
+```
+
+`helpers/image-url.html` accepts an optional `width` and then returns a single
+converted image of that width (for CSS backgrounds).
+
+
 ## Markdown images
 
 Plain Markdown images always get the class `img-fluid`, so they never grow wider

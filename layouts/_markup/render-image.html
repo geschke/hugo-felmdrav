@@ -16,6 +16,8 @@
 
 {{- else }}
 {{- /* Page resource, then assets/, then the path as given */ -}}
-{{- $src := partial "helpers/image-url.html" (dict "page" .Page "src" .Destination) -}}
-<img src="{{ $src | safeURL }}" class="img-fluid" alt="{{ .Text }}" {{ with .Title}} title="{{ . }}"{{ end }} />
+{{- $data := partial "helpers/image-data.html" (dict "page" .Page "src" .Destination) -}}
+<img src="{{ $data.src | safeURL }}"
+  {{- with $data.srcset }} srcset="{{ . }}" sizes="(min-width: 1400px) 1320px, 100vw"{{ end }}
+  {{- with $data.width }} width="{{ . }}" height="{{ $data.height }}" loading="lazy"{{ end }} class="img-fluid" alt="{{ .Text }}" {{ with .Title}} title="{{ . }}"{{ end }} />
 {{- end }}

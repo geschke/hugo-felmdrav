@@ -119,6 +119,15 @@
   {{- with $filters }}
     {{- $img = $img | images.Filter $filters }}
   {{- end }}
+  {{- /* Optional output format (params.images.format), e.g. webp */ -}}
+  {{- $imgCfg := .page.Site.Params.images | default dict -}}
+  {{- with $imgCfg.format -}}
+    {{- if in (slice "image/jpeg" "image/png" "image/webp" "image/tiff" "image/bmp") $img.MediaType.Type -}}
+      {{- $opts := lower . -}}
+      {{- with $imgCfg.quality }}{{ $opts = printf "%s q%d" $opts (int .) }}{{ end -}}
+      {{- $img = $img.Process $opts -}}
+    {{- end -}}
+  {{- end -}}
   {{- $link = $img.RelPermalink -}}
 {{- end -}}
 

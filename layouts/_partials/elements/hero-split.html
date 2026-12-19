@@ -78,9 +78,15 @@
         {{- $alt = $img.alt | default "" -}}
       {{- end -}}
 
-      {{- with partial "helpers/image-url.html" (dict "page" $block "src" $src) -}}
+      {{- $data := partial "helpers/image-data.html" (dict "page" $block "src" $src) -}}
+      {{- with $data.src -}}
           <img
             src="{{ . }}"
+            {{- with $data.srcset }}
+            srcset="{{ . }}"
+            sizes="(min-width: 1400px) 660px, (min-width: 992px) 50vw, (min-width: 576px) 67vw, 83vw"
+            {{- end }}
+            {{- with $data.width }} width="{{ . }}" height="{{ $data.height }}"{{ end }}
             class="d-block mx-lg-auto img-fluid"
             alt="{{ $alt }}"
             loading="lazy">

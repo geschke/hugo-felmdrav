@@ -1,0 +1,91 @@
+{{- /*
+  Resolve an image reference and, optionally, convert it for the web.
+
+  Usage:
+    {{ $img := partial "helpers/image-data.html" (dict "page" $block "src" $src) }}
+    {{ $img := partial "helpers/image-data.html" (dict "page" $block "src" $src "width" 960) }}
+
+  Lookup order (same as helpers/image-url.html):
+    1. Page resource of the given page or bundle
+    2. Global resource in assets/ (a leading slash is ignored)
+    3. The value as given (path to a file in static/, or an external URL)
+
+  Returns a dict:
+    src     URL for the src attribute ("" if src is empty)
+    srcset  srcset value ("" if not processed or a width was requested)
+    width   intrinsic width in px (0 if unknown)
+    height  intrinsic height in px (0 if unknown)
+
+  Without params.images.format (default), found resources are published as
+  they are and only src is set, exactly as before.
+
+  With params.images.format (e.g. "webp"), raster images found as resources
+  (JPEG, PNG, WebP, TIFF, BMP) are converted to that format:
+    - without "width": one variant per params.images.srcset_widths entry that
+      is smaller than the original, plus the original size; src is the
+      largest variant, srcset lists all of them
+    - with "width": a single variant of that width (never upscaled), for
+      places that cannot use srcset, such as CSS backgrounds
+    - with "srcset" false: a single variant at the original size
+  params.images.quality sets the encoder quality (1-100, default: Hugo's).
+  SVG, GIF, unreadable images and other files are returned unchanged. The original file of a
+  converted image is not published.
+*/ -}}
+{{- $page := .page -}}
+{{- $src := .src | default "" -}}
+{{- $want := int (.width | default 0) -}}
+{{- $single := or (gt $want 0) (eq .srcset false) -}}
+{{- $out := dict "src" "" "srcset" "" "width" 0 "height" 0 -}}
+
+{{- $cfg := site.Params.images | default dict -}}
+{{- $format := $cfg.format | default "" | lower -}}
+{{- $quality := int ($cfg.quality | default 0) -}}
+{{- $widths := $cfg.srcset_widths | default (slice 640 960 1280) -}}
+{{- $processable := slice "image/jpeg" "image/png" "image/webp" "image/tiff" "image/bmp" -}}
+
+{{- with $src -}}
+  {{- $out = merge $out (dict "src" .) -}}
+  {{- $u := urls.Parse . -}}
+  {{- /* Look up local files only, by path (query string and fragment ignored) */ -}}
+  {{- if and (not $u.Scheme) $u.Path -}}
+    {{- $path := $u.Path -}}
+    {{- $res := "" -}}
+    {{- with $page -}}{{- $res = .Resources.GetMatch $path -}}{{- end -}}
+    {{- if not $res -}}
+      {{- $res = resources.Get (strings.TrimPrefix "/" $path) -}}
+    {{- end -}}
+    {{- with $res -}}
+      {{- /* Width 0: Hugo cannot read the image (e.g. wrong file extension) */ -}}
+      {{- if and $format (in $processable .MediaType.Type) (gt .Width 0) -}}
+        {{- $opts := $format -}}
+        {{- if gt $quality 0 -}}{{- $opts = printf "%s q%d" $opts $quality -}}{{- end -}}
+        {{- $orig := .Width -}}
+        {{- if $single -}}
+          {{- $w := cond (and (gt $want 0) (lt $want $orig)) $want $orig -}}
+          {{- $img := .Process (printf "resize %dx %s" $w $opts) -}}
+          {{- $out = merge $out (dict "src" $img.RelPermalink "width" $img.Width "height" $img.Height) -}}
+        {{- else -}}
+          {{- $set := slice -}}
+          {{- $largest := "" -}}
+          {{- $ws := slice $orig -}}
+          {{- range $widths -}}{{- $ws = $ws | append (int .) -}}{{- end -}}
+          {{- range $w := ($ws | uniq | sort) -}}
+            {{- if le $w $orig -}}
+              {{- $img := $res.Process (printf "resize %dx %s" $w $opts) -}}
+              {{- $set = $set | append (printf "%s %dw" $img.RelPermalink $img.Width) -}}
+              {{- $largest = $img -}}
+            {{- end -}}
+          {{- end -}}
+          {{- $out = merge $out (dict
+                "src" $largest.RelPermalink
+                "srcset" (delimit $set ", ")
+                "width" $largest.Width
+                "height" $largest.Height) -}}
+        {{- end -}}
+      {{- else -}}
+        {{- $out = merge $out (dict "src" .RelPermalink) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

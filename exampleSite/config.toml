@@ -287,6 +287,9 @@ DefaultContentLanguage = "en" # current values: "en" or "de"
 
 [params.images]
     extended_rendering = false # backward compatible default setting is "false"; set to true to activate extended image rendering functions
+    format = ""                # e.g. "webp": convert images from page resources and assets/ (with srcset); default "" delivers them as they are
+    # quality = 85             # encoder quality 1-100 for format; default: Hugo's (75)
+    # srcset_widths = [640, 960, 1280] # srcset widths for format (default); the original size is always added
 
 # Post options
 
