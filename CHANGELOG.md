@@ -49,6 +49,8 @@ All **future changes specific to Felmdrav** will continue to be documented in th
 - Docs: which fixed colors stay the same in dark mode, and how the Bootswatch variants look in dark mode.
 - Block fields `rounded` (`false`/`0`, `1`-`5`, `true`, `pill`, `circle`) and `shadow` (`false`, `sm`, `true`, `lg`) for `hero-split`, `hero-centered`, `hero-full`, `cta`, `features-cards`, `featured-posts`, `gallery`, `features-icons` and `features-hanging-icons`: replace the style's `rounded-*`/`shadow-*` classes of the block's image, card, band or icon. Settable in the block's front matter, per section or as `block` shortcode parameters. New partial `helpers/decor.html`. Without them, output is unchanged. `cta`'s existing `rounded: true/false` keeps working.
 - Option `params.theme.css_vars`: map of CSS variables written into the `<head>` (only if set), e.g. `"--bs-border-radius" = "1rem"`.
+- Partial `header.html`: picks the navbar variant (was part of `baseof.html`), so sites can override the whole header in one place.
+- exampleSite: panel at the bottom of every page to switch Bootswatch theme and navbar variant live (header with image, fixed top, modern bar, modern floating); it replaces the theme picker in the navbar and slides in on the first page of a visit. The choice applies to all pages and can be shared as a link (`?navbar=modern&theme=boot26`). The light/dark toggle and the call-to-action button are enabled, and jQuery is no longer used.
 
 ### Fixed
 

@@ -1,0 +1,118 @@
+{{- /*
+  exampleSite only: lets visitors try all navbar variants and Bootswatch themes
+  live. A normal site does not need this file; it sets params.navbar.style and
+  params.theme.bootstrap_theme in its configuration.
+
+  The configured variant is part of the page, the others wait in <template>
+  elements. The script swaps them before the first paint, so nothing flickers.
+  The choice is kept in localStorage and in the URL (?navbar=…&theme=…).
+*/ -}}
+{{- $site := site.Params.navbar.style | default "fixed-top" -}}
+{{- $default := .Params.navbar.style | default $site -}}
+{{- if and (eq $default "modern") (eq site.Params.navbar.float true) -}}{{- $default = "modern-float" -}}{{- end -}}
+
+{{- $variants := slice
+      (dict "id" "header"       "name" "Header with image" "html" (partial "header_default.html" .))
+      (dict "id" "fixed-top"    "name" "Fixed top"         "html" (partial "header_fixed_top.html" .))
+      (dict "id" "modern"       "name" "Modern: bar"       "html" (partial "header_modern.html" (dict "page" . "float" false)))
+      (dict "id" "modern-float" "name" "Modern: floating"  "html" (partial "header_modern.html" (dict "page" . "float" true)))
+-}}
+
+<div id="demoNavbar" style="display: contents">
+{{- range where $variants "id" $default }}{{ .html }}{{ end -}}
+</div>
+{{- range where $variants "id" "ne" $default }}
+<template data-demo-navbar="{{ .id }}">{{ .html }}</template>
+{{- end }}
+
+<div class="fixed-bottom d-flex justify-content-center p-2 pe-none">
+<form id="demoPanel" class="pe-auto p-2 px-md-3 py-md-3 d-flex align-items-center gap-2 gap-md-3 text-bg-primary border border-2 border-light rounded-4 shadow-lg" aria-label="Demo settings">
+  <span class="d-none d-md-inline fw-bold text-nowrap"><i class="bi bi-sliders me-2" aria-hidden="true"></i>Try it live</span>
+  <div class="input-group input-group-sm flex-nowrap">
+    <label class="input-group-text bg-body text-body" for="themePicker"><i class="bi bi-palette" aria-hidden="true"></i><span class="d-none d-md-inline ms-2">Theme</span><span class="visually-hidden d-md-none">Theme</span></label>
+    <select id="themePicker" class="form-select bg-body text-body" autocomplete="off">
+      <option value="">Bootstrap (default)</option>
+      {{- range os.ReadDir "static/css/bootswatch" }}{{ if .IsDir }}
+      <option>{{ .Name }}</option>
+      {{- end }}{{ end }}
+    </select>
+  </div>
+  <div class="input-group input-group-sm flex-nowrap">
+    <label class="input-group-text bg-body text-body" for="navbarPicker"><i class="bi bi-window" aria-hidden="true"></i><span class="d-none d-md-inline ms-2">Navbar</span><span class="visually-hidden d-md-none">Navbar</span></label>
+    <select id="navbarPicker" class="form-select bg-body text-body" autocomplete="off">
+      {{- range $variants }}
+      <option value="{{ .id }}">{{ .name }}</option>
+      {{- end }}
+    </select>
+  </div>
+</form>
+</div>
+
+<script>
+  (() => {
+    const slot = document.getElementById('demoNavbar')
+    const navbarPicker = document.getElementById('navbarPicker')
+    const themePicker = document.getElementById('themePicker')
+    const has = (picker, value) => [...picker.options].some((o) => o.value === value)
+
+    // Header variants as fragments; the visible one is moved out and back in
+    let current = {{ $default }}
+    const variants = { [current]: document.createDocumentFragment() }
+    document.querySelectorAll('template[data-demo-navbar]').forEach((t) => {
+      variants[t.dataset.demoNavbar] = t.content
+    })
+
+    const setNavbar = (id) => {
+      if (id !== current) {
+        // Swap the color mode toggles, so the one with state and handlers stays visible
+        const toggle = slot.querySelector('.color-mode-toggle')
+        const spare = variants[id].querySelector('.color-mode-toggle')
+        if (toggle && spare) {
+          const mark = document.createComment('')
+          toggle.replaceWith(mark)
+          spare.replaceWith(toggle)
+          mark.replaceWith(spare)
+        }
+        variants[current].append(...slot.childNodes)
+        slot.append(variants[id])
+        current = id
+      }
+      document.body.style.paddingBottom = '4rem' // room for the demo panel
+      // Same distances as in the theme's head.html
+      document.body.style.paddingTop = id === 'fixed-top' ? '{{ add 60 (site.Params.navbar.adjust_header | default 0) }}px' : '0'
+      document.documentElement.style.scrollPaddingTop = id === 'header' ? '0' : '7rem'
+      navbarPicker.value = id
+    }
+
+    const setUrl = (key, value) => {
+      const url = new URL(window.location.href)
+      url.searchParams.set(key, value)
+      history.replaceState(null, '', url)
+    }
+
+    const demo = window.felmdravDemo
+    const navbar = demo.get('navbar')
+    setNavbar(has(navbarPicker, navbar) ? navbar : current)
+    themePicker.value = has(themePicker, demo.theme) ? demo.theme : ''
+
+    // First page of a visit: slide the panel in, so it gets noticed
+    let seen = false
+    try { seen = sessionStorage.getItem('felmdrav-demo-seen'); sessionStorage.setItem('felmdrav-demo-seen', '1') } catch (e) { /* storage blocked */ }
+    if (!seen && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.getElementById('demoPanel').animate(
+        [{ transform: 'translateY(200%)' }, { transform: 'none' }],
+        { duration: 250, delay: 150, easing: 'ease-out', fill: 'backwards' })
+    }
+
+    navbarPicker.addEventListener('change', () => {
+      setNavbar(navbarPicker.value)
+      demo.set('navbar', navbarPicker.value)
+      setUrl('navbar', navbarPicker.value)
+    })
+    themePicker.addEventListener('change', () => {
+      demo.setTheme(themePicker.value)
+      demo.set('theme', themePicker.value)
+      setUrl('theme', themePicker.value)
+    })
+  })()
+</script>

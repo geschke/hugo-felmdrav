@@ -6,20 +6,7 @@
 
 <body>
 
-{{/* page override wins over site default */}}
-
-{{- $navbarStyle := default "fixed-top" .Site.Params.navbar.style -}}
-{{- with .Params.navbar.style -}}
-  {{- $navbarStyle = . -}}
-{{- end -}}
-
-{{- if eq $navbarStyle "fixed-top" -}}
-  {{- partial "header_fixed_top.html" . -}}
-{{- else if eq $navbarStyle "modern" -}}
-  {{- partial "header_modern.html" . -}}
-{{- else -}}
-  {{- partial "header_default.html" . -}}
-{{- end -}}
+{{ partial "header.html" . -}}
 
 <div id="main">
   {{- block "main" . }}{{- end }}

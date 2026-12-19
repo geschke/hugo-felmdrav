@@ -43,7 +43,7 @@ DefaultContentLanguage = "en" # current values: "en" or "de"
 # Navigation bar settings
 
 [params.navbar]
-    style = "header" # Navigation bar style, values "fixed-top", "header" or "modern", default is fixed-top
+    style = "header" # Navigation bar style, values "fixed-top", "header" or "modern", default is fixed-top. The example site can switch it live (panel at the bottom of the page)
     
     color_scheme = "navbar-dark" # navbar-light, navbar-dark
     
@@ -57,10 +57,10 @@ DefaultContentLanguage = "en" # current values: "en" or "de"
 
     #brand_image = 'img/rg_mod_20.png' # The "brand image" will be set in "fixed-top" style as icon beside the site title.
 
-    color_mode_toggle = false # true shows a light/dark/auto dropdown in the navbar
+    color_mode_toggle = true # true shows a light/dark/auto dropdown in the navbar
     # Only with style = "modern":
     #float = true # floating pill instead of a full-width bar
-    #cta = { text = "Get started", ref = "/about", style = "btn-primary", pill = true } # button on the right; ref or url
+    cta = { text = "GitHub", url = "https://github.com/geschke/hugo-felmdrav", style = "btn-primary", pill = true } # button on the right; url, or ref for a page of this site
 
 
 # Meta header parameter settings
@@ -249,6 +249,13 @@ DefaultContentLanguage = "en" # current values: "en" or "de"
     headline_googlefont = false # If the font in the above variable is a Google font, set this option to true. 
     headline_variant = '' # See above
     headline_base_size = '' # Set base font of headlines. The real size of H1 - H6 will be calculated based on this size with the same resize factors as in the CSS framework. Choose a size of 0 (zero) to use the default font size of the theme. Please use only integer values without "px", "em" or something else. 
+
+    # Local woff2 files in static/ or assets/, no request to Google; use the family name in the options above.
+    # [[params.fonts.local]]
+    #   family = "My Font"
+    #   src = "fonts/my-font/my-font-700.woff2"
+    #   weight = 700
+    #   preload = true
 
 
 # Web analytics configuration

@@ -1,8 +1,6 @@
 ---
 title: "Components"
 hideMeta: true
-navbar:
-  style: "fixed-top"
 ---
 
 <div class="container py-4">
@@ -12,8 +10,7 @@ navbar:
 <p>
 It is intended to help you evaluate typography, colors, form elements, buttons, and other UI components across different Bootstrap and Bootswatch themes.
 </p>
-<p><strong>Note:</strong> For demonstration purposes, this page intentionally uses the <strong>fixed-top navbar header variant</strong> instead of the hero header.</p>
-<p>This makes it easier to focus on component styling without the visual influence of a hero image.</p>
+<p><strong>Try it live:</strong> The panel at the bottom of every page switches the <strong>Bootswatch theme</strong> and the <strong>navbar variant</strong> of this example site: header with image, fixed top, modern bar or modern floating. Light and dark mode can be selected in the navbar.</p>
 
 <p>All components shown here follow standard Bootstrap behavior.<br/>
 The theme does not introduce custom component styling beyond layout and spacing.
@@ -332,9 +329,8 @@ The theme does not introduce custom component styling beyond layout and spacing.
 
 
 <script>
-  $(function () {
-    const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-    tooltipTriggerList.map(el => new bootstrap.Tooltip(el));
+  window.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
   });
 </script>
 
@@ -372,9 +368,8 @@ The theme does not introduce custom component styling beyond layout and spacing.
 </div>
 
 <script>
-  // English comments only:
-  $(function () {
-    $("#showToast").on("click", function () {
+  window.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("showToast").addEventListener("click", () => {
       new bootstrap.Toast(document.getElementById("demoToast")).show();
     });
   });

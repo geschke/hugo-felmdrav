@@ -1,0 +1,19 @@
+{{- /*
+  Page header: picks the navbar variant from params.navbar.style
+  ("fixed-top" default, "header" or "modern"). Override this partial in your
+  site to use a header of your own.
+*/ -}}
+{{/* page override wins over site default */}}
+
+{{- $navbarStyle := default "fixed-top" .Site.Params.navbar.style -}}
+{{- with .Params.navbar.style -}}
+  {{- $navbarStyle = . -}}
+{{- end -}}
+
+{{- if eq $navbarStyle "fixed-top" -}}
+  {{- partial "header_fixed_top.html" . -}}
+{{- else if eq $navbarStyle "modern" -}}
+  {{- partial "header_modern.html" . -}}
+{{- else -}}
+  {{- partial "header_default.html" . -}}
+{{- end -}}

@@ -10,17 +10,24 @@
   Colors follow the page background (bg-body) and so the color mode and the
   Bootswatch variant; color_scheme, bg_scheme and background_color are ignored.
 
+  Context: the page, or a dict { page, float } to set float per call.
+
   Inline styles: Bootstrap has no utility for backdrop-filter. The floating
   bar also gets a fixed radius instead of rounded-pill: it looks like a pill
   while the bar is one line high and keeps its shape with the menu open.
 */ -}}
 {{- $nav := site.Params.navbar | default dict -}}
+{{- $page := . -}}
 {{- $float := eq $nav.float true -}}
+{{- if reflect.IsMap . -}}
+  {{- $page = .page -}}
+  {{- $float = .float -}}
+{{- end -}}
 {{- $blur := "backdrop-filter: blur(.5rem); -webkit-backdrop-filter: blur(.5rem)" -}}
 
 {{- $cta := $nav.cta | default dict -}}
 {{- $ctaHref := $cta.url | default "" -}}
-{{- with $cta.ref -}}{{- $ctaHref = relref $ . -}}{{- end -}}
+{{- with $cta.ref -}}{{- $ctaHref = relref $page . -}}{{- end -}}
 
 <header class="sticky-top mb-4 {{ if $float }}pt-3{{ else }}bg-body bg-opacity-75 border-bottom{{ end }}"{{ if not $float }} style="{{ $blur | safeCSS }}"{{ end }}>
   {{- if $float }}
@@ -28,19 +35,19 @@
   {{- end }}
   <nav class="navbar navbar-expand-lg {{ if $float }}py-2 px-lg-3 border shadow bg-body bg-opacity-75{{ else }}py-3{{ end }}"{{ if $float }} style="{{ printf "border-radius: 2.5rem; %s" $blur | safeCSS }}"{{ end }}>
     <div class="container">
-      <a class="navbar-brand fw-semibold" href="{{ .Site.Home.RelPermalink }}">{{ with $nav.brand_image }}<img src="{{ . | relURL }}" width="30" height="30" class="d-inline-block align-top me-2" alt="">{{ end }}{{ .Site.Title }}</a>
+      <a class="navbar-brand fw-semibold" href="{{ site.Home.RelPermalink }}">{{ with $nav.brand_image }}<img src="{{ . | relURL }}" width="30" height="30" class="d-inline-block align-top me-2" alt="">{{ end }}{{ site.Title }}</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
       <div class="collapse navbar-collapse" id="navbarMain">
         <ul class="navbar-nav mx-auto">
-          {{- partial "navbar_items.html" . -}}
+          {{- partial "navbar_items.html" $page -}}
         </ul>
 
         {{/* Right slot */}}
         <div class="d-flex align-items-center gap-3 gap-lg-0">
-          {{- partial "navbar_right.html" . -}}
+          {{- partial "navbar_right.html" $page -}}
         </div>
         {{- if and $cta.text $ctaHref }}
         {{- /* Full width below the menu on small screens */}}
