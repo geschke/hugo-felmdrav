@@ -37,6 +37,9 @@
 {{- $btnDefault := cond (or (in $bg "light") (in $bg "body")) "primary" "light" -}}
 
 <section class="{{ partialCached "helpers/style.html" "cta.section" "cta.section" }} {{ $bg }} {{ partial "helpers/decor.html" (dict "key" "cta.band" "block" $block "section" $sec) }}{{ if eq $align "center" }} text-center{{ end }}">
+  {{- if $sec.edge }}
+  <div class="container">
+  {{- end }}
   {{- if $title }}
   {{ printf "<%s class=\"%s\">" $heading (partialCached "helpers/style.html" "hero.title" "hero.title") | safeHTML }}{{ $title }}{{ printf "</%s>" $heading | safeHTML }}
   {{- end }}
@@ -48,4 +51,7 @@
         "buttons" $buttons
         "default_style" $btnDefault
         "class" (printf "d-flex flex-wrap gap-2%s" (cond (eq $align "center") " justify-content-center" ""))) }}
+  {{- if $sec.edge }}
+  </div>
+  {{- end }}
 </section>

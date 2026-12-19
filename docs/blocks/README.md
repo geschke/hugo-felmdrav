@@ -152,6 +152,50 @@ Unknown values give a build warning and are ignored. Templates get these
 classes from the partial `helpers/decor.html`.
 
 
+## Backgrounds and full width
+
+Every block type can be placed on a colored band from edge to edge. This gives
+long pages a rhythm. The fields can be set in the block's front matter, per
+section in `home.sections` or as `block` shortcode parameters; the section
+value wins. Without them nothing changes.
+
+| Field | Value | Result |
+|---|---|---|
+| `bg` | `body`, `body-secondary`, `body-tertiary` | quiet band, `bg-<name>` |
+| | `primary-subtle`, `secondary-subtle`, `success-subtle`, `info-subtle`, `warning-subtle`, `danger-subtle` | tinted band, `bg-<name>` |
+| | `primary`, `secondary`, `dark`, `light` | strong band with matching text color, `text-bg-<name>` |
+| `bg_gradient` | `true` | adds Bootstrap's `bg-gradient` |
+| `bleed` | `true` | `hero-full` and `cta`: the block itself fills the whole width, without rounding and shadow |
+
+```yaml
+home:
+  sections:
+    - type: features-cards
+      content: blocks/features-cards-a
+      bg: body-tertiary
+    - type: cta
+      content: blocks/cta-a
+      bleed: true
+```
+
+```md
+{{< block type="stats" content="blocks/stats-a" bg="dark" >}}
+```
+
+* A band always goes from edge to edge, the block inside keeps the normal page
+  width. `bleed` is not needed for that and has no effect on other block types.
+* The band brings its own spacing (`py-5`), the block's outer margins are dropped.
+* On pages with a sidebar (or an uneven `grid`) the band stays in its column.
+* On `primary`, `secondary` and `dark` the block uses Bootstrap's dark colors
+  (`data-bs-theme="dark"`), on `light` the light ones, so muted text and boxes
+  fit the band in both color modes.
+* `stats` boxes in the style `modern` are `body-tertiary` themselves and
+  disappear on a band of the same color.
+* Unknown values give a build warning and are ignored.
+
+All blocks are rendered by the partial `helpers/render-block.html`.
+
+
 ## Blocks Reference
 
 * **[`featured-posts`](featured-posts.md)**

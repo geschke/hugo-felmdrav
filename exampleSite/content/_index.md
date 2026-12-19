@@ -16,12 +16,15 @@ home:
       content: blocks/features-a  
     - type: features-hanging-icons
       columns: 3
+      bg: body-tertiary # background band from edge to edge
       content: blocks/features-a  
     - type: features-cards
       content: blocks/features-cards-a
       columns: 3
     - type: stats
       content: blocks/stats-a
+      bg: dark
+      bg_gradient: true
     - type: steps
       content: blocks/steps-a
     - type: gallery
@@ -30,6 +33,7 @@ home:
       content: blocks/faq-a
     - type: cta
       content: blocks/cta-a
+      bleed: true # fills the whole width
 #- type: latest-posts
     #  count: 6
 date: 2025-12-12T10:00:00+01:00

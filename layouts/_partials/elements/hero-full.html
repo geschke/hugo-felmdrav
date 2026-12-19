@@ -64,7 +64,7 @@
 
   {{- if $hasImage }}
   <img src="{{ $data.src }}"
-    {{- with $data.srcset }} srcset="{{ . }}" sizes="(min-width: 1400px) 1320px, 100vw"{{ end }}
+    {{- with $data.srcset }} srcset="{{ . }}" sizes="{{ if $sec.edge }}100vw{{ else }}(min-width: 1400px) 1320px, 100vw{{ end }}"{{ end }}
     {{- with $data.width }} width="{{ . }}" height="{{ $data.height }}"{{ end }}
     class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover" alt="{{ $alt }}">
     {{- if gt $overlay 0 }}
@@ -72,7 +72,7 @@
     {{- end }}
   {{- end }}
 
-  <div class="position-relative w-100 px-4 px-md-5 py-5{{ if $hasImage }} text-white{{ end }}">
+  <div class="position-relative {{ if $sec.edge }}container{{ else }}w-100 px-4 px-md-5{{ end }} py-5{{ if $hasImage }} text-white{{ end }}">
     <div class="row {{ index $justify $align }}">
       <div class="col-lg-8 text-{{ $align }}">
         {{- if $title }}

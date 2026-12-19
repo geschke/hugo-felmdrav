@@ -36,5 +36,4 @@
   "block" $block
 -}}
 
-{{- $partialPath := printf "elements/%s.html" $type -}}
-{{- partial $partialPath $payload -}}
+{{- partial "helpers/render-block.html" (dict "type" $type "payload" $payload) -}}

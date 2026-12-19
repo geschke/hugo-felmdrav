@@ -1,0 +1,93 @@
+{{- /*
+  Renders one block: the single place used by home.sections and the block
+  shortcode. Adds the fields that work for every block type:
+
+  bg           background band from edge to edge, Bootstrap color name:
+               body, body-secondary, body-tertiary, *-subtle (-> bg-<name>),
+               primary, secondary, dark, light (-> text-bg-<name>)
+  bg_gradient  true: Bootstrap's bg-gradient on the band
+  bleed        true: hero-full and cta fill the whole width themselves,
+               without rounding and shadow
+
+  Usage: {{ partial "helpers/render-block.html" (dict "type" $type "payload" $payload) }}
+  payload: root (page), section (dict), block (page, optional)
+
+  Values come from the section (home.sections entry or shortcode parameters)
+  or the block's front matter; the section wins. Without these fields the
+  block is returned unchanged.
+
+  Blocks sit inside the page's container, so a band breaks out with negative
+  margins (inline, Bootstrap has no utility); #main clips the scrollbar width
+  (felmdrav.css). On pages with a sidebar the band stays in its column.
+*/ -}}
+{{- $type := .type -}}
+{{- $payload := .payload -}}
+{{- $root := $payload.root -}}
+{{- $sec := $payload.section | default dict -}}
+{{- $block := $payload.block -}}
+
+{{- $opts := dict "bg" "" "bg_gradient" "" "bleed" "" -}}
+{{- range $name, $_ := $opts -}}
+  {{- if isset $sec $name -}}
+    {{- $opts = merge $opts (dict $name (lower (printf "%v" (index $sec $name)))) -}}
+  {{- else if and $block (isset $block.Params $name) -}}
+    {{- $opts = merge $opts (dict $name (lower (printf "%v" (index $block.Params $name)))) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Band classes */ -}}
+{{- $bg := $opts.bg -}}
+{{- $class := "" -}}
+{{- $mode := "" -}}
+{{- if in (slice "body-secondary" "body-tertiary") $bg -}}
+  {{- $class = printf "bg-%s fd-surface" $bg -}}
+{{- else if in (slice "body" "primary-subtle" "secondary-subtle" "success-subtle" "info-subtle" "warning-subtle" "danger-subtle") $bg -}}
+  {{- $class = printf "bg-%s" $bg -}}
+{{- else if in (slice "primary" "secondary" "dark" "light") $bg -}}
+  {{- $class = printf "text-bg-%s" $bg -}}
+  {{- /* Muted text, borders and boxes inside fit the band, not the page */ -}}
+  {{- $mode = cond (eq $bg "light") "light" "dark" -}}
+{{- else if and $bg (not (in (slice "false" "none") $bg)) -}}
+  {{- $where := $type -}}{{- with $block -}}{{- $where = .Path -}}{{- end -}}
+  {{- warnf "%s: bg %q is not valid (body, body-secondary, body-tertiary, primary-subtle, secondary-subtle, success-subtle, info-subtle, warning-subtle, danger-subtle, primary, secondary, dark, light); ignored" $where $bg -}}
+{{- end -}}
+{{- /* Space to the Markdown text around the band (the home page has none) */ -}}
+{{- $gap := cond $root.IsHome "" "my-4" -}}
+{{- if and $class (eq $opts.bg_gradient "true") -}}{{- $class = printf "%s bg-gradient" $class -}}{{- end -}}
+
+{{- /* The whole width is only available without sidebars and with a centered column */ -}}
+{{- $sidebar := $root.Params.sidebar -}}
+{{- $ids := site.Params.sidebar | default dict -}}
+{{- if reflect.IsMap $sidebar -}}{{- $ids = $sidebar -}}{{- end -}}
+{{- $grid := $root.Params.grid | default dict -}}
+{{- $wide := and (not $ids.left) (not $ids.right) (eq (int ($grid.left | default 0)) (int ($grid.right | default 0))) -}}
+
+{{- /* Types that paint their own area fill the width themselves */ -}}
+{{- $edge := and (eq $opts.bleed "true") $wide (in (slice "hero-full" "cta") $type) -}}
+{{- if $edge -}}
+  {{- $payload = merge $payload (dict "section" (merge $sec (dict "edge" true "rounded" false "shadow" false))) -}}
+{{- end -}}
+
+{{- $html := partial (printf "elements/%s.html" $type) $payload -}}
+{{- if or $class $edge -}}
+  {{- /* The band has its own spacing: drop the outer margins of the block */ -}}
+  {{- $html = replaceRE `^(\s*<section class="[^"]*?)\s+m[tby]-\d\b` "$1" $html -}}
+  {{- $breakout := cond $wide "margin-inline: calc(50% - 50vw)" "" -}}
+  {{- if $edge }}
+<div{{ with trim (printf "%s %s" $class $gap) " " }} class="{{ . }}"{{ end }}{{ with $mode }} data-bs-theme="{{ . }}"{{ end }} style="{{ $breakout | safeCSS }}">
+{{ $html | safeHTML }}
+</div>
+  {{- else }}
+<div class="{{ $class }} py-5{{ with $gap }} {{ . }}{{ end }}{{ if not $wide }} px-3 px-md-4 rounded{{ end }}"{{ with $mode }} data-bs-theme="{{ . }}"{{ end }}{{ with $breakout }} style="{{ . | safeCSS }}"{{ end }}>
+  {{- if $wide }}
+  <div class="container">
+  {{- end }}
+{{ $html | safeHTML }}
+  {{- if $wide }}
+  </div>
+  {{- end }}
+</div>
+  {{- end -}}
+{{- else -}}
+  {{- $html -}}
+{{- end -}}

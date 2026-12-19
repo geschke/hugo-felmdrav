@@ -259,3 +259,8 @@ html:not([data-bs-theme="dark"]) .fd-surface{
 }
 
 .subfooter-container{ --fd-surface-mix: 4%; }
+
+
+/* Bands from edge to edge (block fields bg and bleed) are 100vw wide, which
+   includes the scrollbar: cut that off instead of scrolling sideways. */
+#main{ overflow-x: clip; }

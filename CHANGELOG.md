@@ -26,6 +26,11 @@ All **future changes specific to Felmdrav** will continue to be documented in th
 
 ## Unreleased
 
+### Added
+
+- Block fields `bg` (Bootstrap color name), `bg_gradient` and `bleed` for background bands from edge to edge, in the block's front matter, per section or as shortcode parameters. `bleed` lets `hero-full` and `cta` fill the whole width. Without them the output is unchanged. Docs in `docs/blocks/README.md`, examples on the home page of the exampleSite.
+- Partial `helpers/render-block.html`: single place that renders a block, used by `home.sections` and the `block` shortcode.
+
 ## 0.4.0 - 2026-12-19
 
 ### Added
