@@ -26,6 +26,10 @@ All **future changes specific to Felmdrav** will continue to be documented in th
 
 ## Unreleased
 
+### Added
+
+- Subfooter: new option `params.theme.subfooter.align` (`start`, `center`, `end`) for the text alignment. Default is `start`, as before.
+
 ## 0.5.0 - 2026-12-20
 
 ### Added

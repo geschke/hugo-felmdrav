@@ -213,6 +213,7 @@ DefaultContentLanguage = "en" # current values: "en" or "de"
 
 [params.theme.subfooter] 
     enabled = true # Show the content below the footer
+    align = 'start' # Text alignment: start (default), center or end
     font_color = '' # Text color in subfooter. Leave empty to use the theme default. 
     link_color = '' # Link color in subfooter. Leave empty to use the theme default. 
     background_color = '' # Background color of subfooter. Leave empty to use the theme default. 

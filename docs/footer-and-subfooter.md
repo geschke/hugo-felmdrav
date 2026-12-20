@@ -128,11 +128,16 @@ Subfooter appearance is controlled via:
 ```toml
 [params.theme.subfooter]
 enabled = true
+align = "start"
 font_color = ""
 link_color = ""
 background_color = ""
 background_class = ""
 ```
+
+`align` sets the text alignment: `start` (default), `center` or `end`. On small
+screens, where the footer columns are stacked, `end` stays left-aligned like the
+columns.
 
 To customize how individual subfooter items are rendered, override:
 

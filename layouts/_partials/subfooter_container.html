@@ -7,6 +7,13 @@
     {{- $fgColor := site.Params.theme.subfooter.font_color -}}
     {{- $lnColor := site.Params.theme.subfooter.link_color -}}
 
+    {{- /* Text alignment; "end" applies from md up, like the footer columns. */ -}}
+    {{- $align := site.Params.theme.subfooter.align | default "start" -}}
+    {{- $alignClass := index (dict "start" "" "center" " text-center" "end" " text-md-end") $align -}}
+    {{- if eq $alignClass nil -}}
+      {{- warnf "params.theme.subfooter.align: unknown value %q (use start, center or end)" $align -}}
+    {{- end -}}
+
     <div class="subfooter-container{{ if $bgColor }}{{ else if $bgClass }} {{ $bgClass }}{{ else }} fd-surface{{ end }}"
          {{- if or $bgColor $fgColor $lnColor -}}
          style="
@@ -17,7 +24,7 @@
          {{- end -}}>
       <div class="{{ partialCached "helpers/style.html" "subfooter.container" "subfooter.container" }}">
         <div class="row">
-          <div class="col-12">
+          <div class="col-12{{ $alignClass }}">
             {{- range sort (sort $subfooterItems.Resources "Name") "Weight" -}}
               {{- partial "subfooter_item.html" . -}}
             {{- end -}}
