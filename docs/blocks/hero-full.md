@@ -74,6 +74,12 @@ Full-width hero with a background image, a darkening overlay and text on top. Bu
   (the visible screen minus the navbar, so the lower edge is in view when the
   page opens). `screen` uses `params.navbar.height`, see
   [Configuration](../configuration.md#navbar-height).
+  `image` lets the image decide: as high as the image at full width, at most
+  the screen. The image is hardly cropped, and on square or narrow windows the
+  next content starts earlier. On phones and tablets in portrait format the
+  image stands on top, fades to black, and the text follows below. Choose it
+  when the subject fills the whole image, and `screen` for images that can
+  lose their sides.
 
 * **heading**
   HTML element for the title: `h1` (default) or `h2` … `h6`. Use `h2` when

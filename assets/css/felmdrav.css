@@ -212,6 +212,20 @@
 .content > h6:not(:first-child) { margin-top: 1.25rem; }
 
 
+/* Block hero-full with height "image": as high as the image at full width, at
+   most the screen, so the image is hardly cropped. On phones and tablets in
+   portrait format the image stands on top, fades to black, and the text follows below.
+   --fd-hero-*: ratio, width and navbar height, set by the block. */
+.hero-fit { --fd-hero-height: calc(var(--fd-hero-width) / (var(--fd-hero-ratio))); min-height: min(100vh, var(--fd-hero-height)); min-height: min(100svh, var(--fd-hero-height)); }
+.hero-fit > .hero-fit-text { padding-top: calc(var(--fd-hero-top) + 2rem) !important; }
+@media (max-width: 991.98px) and (orientation: portrait) {
+  .hero-fit > img,
+  .hero-fit > img + [aria-hidden] { height: calc(var(--fd-hero-height) + var(--fd-hero-top)) !important; }
+  .hero-fit > img + [aria-hidden] { background: linear-gradient(to top, #000, transparent 35%) !important; }
+  .hero-fit > .hero-fit-text { padding-top: calc(var(--fd-hero-height) + var(--fd-hero-top) + .5rem) !important; }
+}
+
+
 /* Style "modern" (params.theme.style = "modern"): spacing, rounding and
    shadows come from Bootstrap utility classes (helpers/style.html); Bootstrap's
    own variables are not changed, so the Bootstrap/Bootswatch theme keeps its

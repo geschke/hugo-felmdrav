@@ -5,7 +5,7 @@
   position = object-position), eyebrow (small pill above the title),
   overlay (0, 25, 50, 75; default 50), overlay_style (solid, gradient),
   align (start, center, end; default center), valign (start, center, end;
-  default center), height (sm, md, lg, full, screen; default md),
+  default center), height (sm, md, lg, full, screen, image; default md),
   heading (h1 default, h2-h6), title_size (1-6; default 5, Bootstrap
   display-*), scroll_hint (arrow to the content below), behind_navbar (starts
   behind the sticky navbar; needs bleed and navbar style "modern").
@@ -58,7 +58,7 @@
 {{- if eq $height "full" -}}{{- $heightClass = "min-vh-100" -}}
 {{- else if eq $height "lg" -}}{{- $minHeight = "75vh" -}}
 {{- else if eq $height "sm" -}}{{- $minHeight = "" -}}
-{{- else if ne $height "screen" -}}{{- $minHeight = "50vh" -}}
+{{- else if not (in (slice "screen" "image") $height) -}}{{- $minHeight = "50vh" -}}
 {{- end -}}
 
 {{- /* Options that can be set per section, shortcode or block ("true" as string from shortcodes) */ -}}
@@ -84,6 +84,10 @@
 {{- $navSpace := cond $modernNav (printf "(%s + 1.5rem)" $navHeight) $navHeight -}}
 {{- $behind := and (eq $opts.behind_navbar "true") $modernNav (eq $sec.edge true) -}}
 
+{{- /* height "image": the image sets the height, without one like "md" */ -}}
+{{- $fit := and (eq $height "image") (ne $data.src "") -}}
+{{- if and (eq $height "image") (not $fit) -}}{{- $minHeight = "50vh" -}}{{- end -}}
+
 {{- $styles := slice -}}
 {{- if eq $height "screen" -}}
   {{- if $behind -}}
@@ -91,6 +95,11 @@
   {{- else -}}
     {{- $styles = $styles | append (printf "min-height: calc(100vh - %s)" $navSpace) (printf "min-height: calc(100svh - %s)" $navSpace) -}}
   {{- end -}}
+{{- else if $fit -}}
+  {{- /* Values for .hero-fit in felmdrav.css */ -}}
+  {{- $ratio := "16 / 9" -}}
+  {{- if and $data.width $data.height -}}{{- $ratio = printf "%v / %v" $data.width $data.height -}}{{- end -}}
+  {{- $styles = $styles | append (printf "--fd-hero-ratio: %s" $ratio) (printf "--fd-hero-width: %s" (cond (eq $sec.edge true) "100vw" "min(100vw, 1320px)")) (printf "--fd-hero-top: %s" (cond $behind $navHeight "0px")) -}}
 {{- else if $minHeight -}}
   {{- $styles = $styles | append (printf "min-height: %s" $minHeight) -}}
 {{- end -}}
@@ -104,7 +113,7 @@
 {{- $justify := dict "start" "justify-content-start" "center" "justify-content-center" "end" "justify-content-end" -}}
 {{- $buttonJustify := dict "start" "" "center" " justify-content-center" "end" " justify-content-end" -}}
 
-<section class="position-relative overflow-hidden d-flex align-items-{{ $valign }} {{ partial "helpers/decor.html" (dict "key" "hero-full.section" "block" $block "section" $sec) }}{{ with $heightClass }} {{ . }}{{ end }}"
+<section class="position-relative overflow-hidden d-flex align-items-{{ $valign }} {{ partial "helpers/decor.html" (dict "key" "hero-full.section" "block" $block "section" $sec) }}{{ with $heightClass }} {{ . }}{{ end }}{{ if $fit }} hero-fit bg-black{{ end }}"
   {{- with $styles }} style="{{ delimit . "; " | safeCSS }}"{{ end }}>
 
   {{- if $hasImage }}
@@ -119,11 +128,11 @@
     {{- end }}
   {{- end }}
 
-  <div class="position-relative {{ if $sec.edge }}container{{ else }}w-100 px-4 px-md-5{{ end }} py-5{{ if $hasImage }} text-white{{ end }}"
-    {{- if $behind }} style="padding-top: calc({{ $navHeight }} + 2rem) !important{{ if $hint }}; padding-bottom: 6rem !important{{ end }}"
+  <div class="{{ if $fit }}hero-fit-text {{ end }}position-relative {{ if $sec.edge }}container{{ else }}w-100 px-4 px-md-5{{ end }} py-5{{ if $hasImage }} text-white{{ end }}"
+    {{- if and $behind (not $fit) }} style="padding-top: calc({{ $navHeight }} + 2rem) !important{{ if $hint }}; padding-bottom: 6rem !important{{ end }}"
     {{- else if $hint }} style="padding-bottom: 6rem !important"{{ end }}>
     <div class="row {{ index $justify $align }}">
-      <div class="col-lg-8 text-{{ $align }}">
+      <div class="{{ if $fit }}col-md-8 col-xl-7{{ else }}col-lg-8{{ end }} text-{{ $align }}">
         {{- with $block.Params.eyebrow }}
         <p class="mb-0"><span class="badge rounded-pill {{ if $hasImage }}text-bg-light{{ else }}text-bg-primary{{ end }} mb-3">{{ $block.RenderString . }}</span></p>
         {{- end }}
