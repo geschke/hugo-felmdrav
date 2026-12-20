@@ -71,6 +71,11 @@ block's front matter, per section or as `block` shortcode parameters
 (e.g. `rounded="0"`, `shadow="lg"`). Without them the style's defaults apply.
 Values: see [Rounding and shadows](README.md#rounding-and-shadows).
 
+### Full Width
+
+`bleed: true` lets the colored band fill the whole width, without rounding and
+shadow. See [Backgrounds and full width](README.md#backgrounds-and-full-width).
+
 ### Example
 
 ```

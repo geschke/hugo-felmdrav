@@ -58,6 +58,7 @@ DefaultContentLanguage = "en" # current values: "en" or "de"
     #brand_image = 'img/rg_mod_20.png' # The "brand image" will be set in "fixed-top" style as icon beside the site title.
 
     color_mode_toggle = true # true shows a light/dark/auto dropdown in the navbar
+    #height = "4.5rem" # height of the navbar, for hero-full (screen, behind_navbar, scroll_hint) and jumps to anchors
     # Only with style = "modern":
     #float = true # floating pill instead of a full-width bar
     cta = { text = "GitHub", url = "https://github.com/geschke/hugo-felmdrav", style = "btn-primary", pill = true } # button on the right; url, or ref for a page of this site

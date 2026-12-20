@@ -34,6 +34,9 @@ Most layout behavior is controlled through clear configuration options, avoiding
 * Optional modern navbar: sticky, translucent, as bar or floating pill, with call-to-action button
 * Optional light/dark/auto color mode (Bootstrap `data-bs-theme`) with a navbar toggle
 * Two styles: `classic` (default) and `modern` (rounder, shadows, more spacing), built from Bootstrap utility classes only; rounding and shadow adjustable per block (`rounded`, `shadow`), Bootstrap variables via `params.theme.css_vars`
+* Background bands from edge to edge for every block (`bg`, `bg_gradient`, `bleed`)
+* Full-screen hero with gradient, scroll hint and an image that starts behind the navbar
+* Optional page transitions and fade-in on scroll, off by default and with reduced motion
 * Reusable **content blocks** (e.g. hero sections, feature/icon blocks)
 * Context-aware **content listing system** with recursive sections, sorting, and aggregation via front matter
 * Customizable typography settings, including local font files and **Google Fonts** support
