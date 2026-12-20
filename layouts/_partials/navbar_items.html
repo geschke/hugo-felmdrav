@@ -1,10 +1,16 @@
 {{ $currentPage := . }}
 {{ range .Site.Menus.main }}
   {{ if .HasChildren }}
+   {{- /* Compare the URL too: IsMenuCurrent/HasMenuCurrent do not find entries
+        that are set with url only (without pageRef). */ -}}
+   {{- $active := or ($currentPage.IsMenuCurrent "main" .) ($currentPage.HasMenuCurrent "main" .) -}}
+   {{- range .Children -}}
+     {{- if eq $currentPage.RelPermalink .URL -}}{{- $active = true -}}{{- end -}}
+   {{- end -}}
    {{- $ddID := printf "navbarDropdown-%s" (.Identifier | default .Name | urlize) -}}
   <li class="nav-item dropdown">
 
-<a class="nav-link dropdown-toggle {{ if or ($currentPage.IsMenuCurrent "main" .) ($currentPage.HasMenuCurrent "main" .) }}active{{ end }}"
+<a class="nav-link dropdown-toggle {{ if $active }}active{{ end }}"
    href="#" id="{{ $ddID }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
   {{ .Pre }}{{ .Name }}
 </a>
@@ -13,13 +19,13 @@
     <div class="sub-menu dropdown-menu" aria-labelledby="{{ $ddID }}">
       {{ range .Children }}
 
-      <a class="dropdown-item" href="{{ .URL }}">{{ .Name }}</a>
+      <a class="dropdown-item{{ if eq $currentPage.RelPermalink .URL }} active{{ end }}"{{ if eq $currentPage.RelPermalink .URL }} aria-current="page"{{ end }} href="{{ .URL }}">{{ .Name }}</a>
       {{ end }}
     </div>
   </li>
   {{ else }}
   <li class="nav-item me-2">
-    <a class="nav-link {{ if eq $currentPage.RelPermalink .URL }}active{{ end }}" href="{{ .URL }}">
+    <a class="nav-link {{ if eq $currentPage.RelPermalink .URL }}active{{ end }}"{{ if eq $currentPage.RelPermalink .URL }} aria-current="page"{{ end }} href="{{ .URL }}">
       {{ .Pre }}
       {{ .Name }}
     </a>

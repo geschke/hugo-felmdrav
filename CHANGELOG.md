@@ -30,6 +30,11 @@ All **future changes specific to Felmdrav** will continue to be documented in th
 
 - Subfooter: new option `params.theme.subfooter.align` (`start`, `center`, `end`) for the text alignment. Default is `start`, as before.
 
+### Fixed
+
+- Navbar style `modern`: the link of the current page was not recognizable; the other links are now more muted, as in `fixed-top`.
+- Navbar, all styles: the current page is now also marked in dropdown menus, both the entry and its parent, even if the menu entries only have a `url`. Links to the current page get `aria-current="page"`.
+
 ## 0.5.0 - 2026-12-20
 
 ### Added

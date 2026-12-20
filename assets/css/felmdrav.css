@@ -250,11 +250,12 @@ html[data-fd-style="modern"] :is(h1, h2, h3, .lead) { text-wrap: balance; }
    Bootswatch variants define navbar colors for a colored bar, which are
    unreadable there. So the text is the page's text color, mixed with black on
    light and white on dark backgrounds (lightness of --bs-body-bg).
+   Links are muted, so that the current page (full color) stands out.
    Browsers without relative colors use the page's text color. */
 .navbar.navbar-modern{
   --fd-navbar-contrast: oklch(from var(--bs-body-bg) clamp(0, (0.65 - l) * 1000, 1) 0 0);
   --fd-navbar-text: color-mix(in srgb, var(--bs-body-color), var(--fd-navbar-contrast));
-  --bs-navbar-color: color-mix(in srgb, var(--fd-navbar-text) 80%, transparent);
+  --bs-navbar-color: color-mix(in srgb, var(--fd-navbar-text) 60%, transparent);
   --bs-navbar-hover-color: var(--fd-navbar-text);
   --bs-navbar-active-color: var(--fd-navbar-text);
   --bs-navbar-brand-color: var(--fd-navbar-text);
